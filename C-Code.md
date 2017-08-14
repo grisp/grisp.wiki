@@ -19,6 +19,8 @@ grisp/
     drivers/
       i2c_drv.c
   $PLATFORM/
+    files/ # -> GRiSP root
+      example.file
     nifs/  # -> erts/emulator/nifs/common/...
       my_nif.c
     drivers/ # -> erts/emulator/drivers/unix/
