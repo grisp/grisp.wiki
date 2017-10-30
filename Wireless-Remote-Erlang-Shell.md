@@ -1,7 +1,7 @@
 # Configuration
 
 
-## Rebar Configuration
+## Rebar
 
 Add the Erlang implementation of EPMD as a dependency to you GRiSP project:
 
@@ -20,9 +20,9 @@ You also need to include EPMD into the release:
 ]}.
 ```
 
-## Erlang Network Configuration
+## Erlang Inet
 
-Next, we need to add the necessary overlay files to the `grisp` folder so that they are copied to the SD-card. We need to add an `erl_inetrc` file to override Erlang's Inet settings. We also need to override the default `grisp.ini` file to start Erlang correctly with the right parameters.
+Next, we need to add the necessary overlay files to the `grisp` folder so that they are copied to the SD-card. We need to add an `erl_inetrc` file to override Erlang's Inet settings.
 
 Create a new file at `grisp/grisp_base/files/erl_inetrc` with the contents:
 
@@ -44,7 +44,9 @@ Create a new file at `grisp/grisp_base/files/erl_inetrc` with the contents:
 
 where `{X,X,X,X}` is replaced with the IP-number of your development host that you want to connect to (e.g. `{192,168,1,103}`) and `"Host"` is replaced with the hostname of that machine (e.g. `"MyLaptop"`).
 
-Create the file `grisp/grisp_base/files/grisp.ini.mustache` with the following contents:
+## GRiSP INI
+
+We also need to override the default `grisp.ini` file to start Erlang correctly with the right parameters. Create the file `grisp/grisp_base/files/grisp.ini.mustache` with the following contents:
 
 ```ini
 [boot]
@@ -65,8 +67,77 @@ Replace `MyCookie` with a cookie that you want to use, and set a `hostname` unde
 
 Deploy your release as usual:
 
-```sh
+```
 $ rebar3 grisp deploy -n my_project -v 0.1.0
 ```
 
 This should copy the new files to the SD-card, and include EPMD as a dependency in the release.
+
+# Connect
+
+There are two main ways to connect to the GRiSP node. The first is remote shell, where you get access to the shell running on the board itself. The second is to connect an external node, which is useful to reload code remotely on the GRiSP
+
+Both methods requires a lookup of the GRiSP board hostname. The easiest way to achieve this is to add the GRiSP board to a new line in your `/etc/hosts` file:
+
+```
+X.X.X.X my_grisp_board
+```
+
+where `X.X.X.X` is the IP number your GRiSP board has on the wireless network. To be able to connect to it, you need to be able to reach this IP address.
+
+## Remote Shell
+
+To connect a remote shell, run the following command:
+
+```
+$ erl -sname my_remote_shell -remsh my_project@my_grisp_board -setcookie MyCookie
+```
+
+* `my_remote_shell` is just a name for the local node which is spawned in the background
+* `my_project` should be the same as the release name you used (and which is used as `sname` in `grisp.ini`)
+* `my_grisp_board` is the hostname for the GRiSP board IP address
+* `MyCookie` is the cookie you used in `grisp.ini`
+
+## Connect External Node
+
+Connecting an external node can be done either via pure Erlang, or using Rebar.
+
+### Rebar
+
+To use Rebar to connect, start a shell and give it a node name and use the same cookie as above.
+
+```
+$ rebar3 shell --sname my_dev_node --setcookie MyCookie
+```
+
+Once the shell is connected, connect to the GRiSP node. When this is done, you can remotely load modules:
+
+```erlang
+(my_dev_node@Host)1> net_adm:ping(my_project@my_grisp_board).
+pong
+(my_dev_node@Host)2> nodes().
+[my_project@my_grisp_board]
+(my_dev_node@Host)3> nl(my_module).
+abcast
+```
+
+If you see `pong` when connecting and `abcast` when loading the module on the connected nodes, you should have successfully loaded that module on the GRiSP board.
+
+***TIP:*** Use `r3:do(compile)` in the Rebar shell to recompile and load your module locally, then use `nl/1` to load it remotely.
+
+### Pure Erlang
+
+If you want to use just Erlang to connect, use the following command:
+
+```
+$ erl -sname my_dev_node -setcookie MyCookie
+```
+
+And then connect to the node as you would in the Rebar shell:
+
+```erlang
+(my_dev_node@Host)1> net_adm:ping(my_project@my_grisp_board).
+pong
+(my_dev_node@Host)2> nodes().
+[my_project@my_grisp_board]
+```
