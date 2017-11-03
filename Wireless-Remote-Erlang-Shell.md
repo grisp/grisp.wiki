@@ -24,6 +24,12 @@ You also need to include EPMD into the release:
 
 Next, we need to add the necessary overlay files to the `grisp` folder in the project so that they are copied to the SD-card. We need to add an `erl_inetrc` file to override Erlang's Inet settings. Any file inside `$PROJECT/grisp/<platform>/files` will get copied onto the SD-card when deploying the project (where `<platform>` corresponds to the target GRiSP hardware platform, which for this tutorial is `grisp_base`). Any file in the `files` folder ending in `.mustache` will also be used as a template for the file named without that ending (e.g. the custom `grisp.ini` that we use below).
 
+First create the directory structure in the root of your project:
+
+```
+$ mkdir -p grisp/grisp_base/files
+```
+
 Create a new file at `grisp/grisp_base/files/erl_inetrc` with the contents:
 
 ```erlang
