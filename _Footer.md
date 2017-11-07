@@ -1,2 +1,1 @@
-***
-https://www.grisp.org
+https://www.grisp.org | [@grisporg](https://twitter.com/grisporg)
