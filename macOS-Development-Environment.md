@@ -104,7 +104,7 @@ We will use both [`kerl`](https://github.com/kerl/kerl) and [`asdf`](https://git
 
 Once the toolchain is built, you can leave it in that folder. We will see later how we use it when creating a GRiSP project.
 
-# Rebar and GRiSP Rebar Plugin
+# Rebar 3 and GRiSP Rebar Plugin
 
 To make it easier to create GRiSP projects, we will install the Rebar 3 plugin globally. This allows us to use the project templates bundled with the plugin.
 
