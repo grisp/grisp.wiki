@@ -66,3 +66,47 @@
    ```
 
 This is all that is needed to start development and later deploy the application to the GRiSP board itself.
+
+# Adding Code
+
+Let us create an application that uses the color LEDs already present on the board.
+
+1. Edit `src/robot.erl` to contain the following:
+
+   ```erlang
+   % @doc robot public API.
+   % @end
+   -module(robot).
+
+   -behavior(application).
+
+   % Callbacks
+   -export([start/2]).
+   -export([stop/1]).
+   
+   %--- Callbacks -----------------------------------------------------------------
+   
+   start(_Type, _Args) ->
+       robot_sup:start_link(),
+       LEDs = [1, 2],
+       [grisp_led:flash(L, red, 500) || L <- LEDs],
+       timer:sleep(5000),
+       grisp_led:off(2),
+       Random = fun() ->
+           {rand:uniform(2) - 1, rand:uniform(2) -1, rand:uniform(2) - 1}
+       end,
+       grisp_led:pattern(1, [{500, Random}]).
+
+   stop(_State) -> ok.
+   ```
+
+   This will flash both LED red for 5 seconds, then switch to a randomly generated pattern on the first LED.
+
+2. Make sure your changes compile without issues locally:
+
+   ```
+   $ rebar3 compile
+   ===> Verifying dependencies...
+   ===> Compiling robot
+   $
+   ```
