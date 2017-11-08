@@ -18,7 +18,54 @@ We will use Homebrew as package manager for macOS, to simplify installation of c
 
 # Erlang
 
-We will use both 
+We will use both [`kerl`](https://github.com/kerl/kerl) and [`asdf`](https://github.com/asdf-vm/asdf) to install Erlang via the [`asdf-kerl`](https://github.com/eproxus/asdf-kerl) plugin.
+
+1. Install `kerl` and `asdf`:
+
+   ```
+   $ brew install kerl asdf
+   ```
+
+2. Configure `asdf` for your shell. We assume Bash here (instructions for other shells):
+
+   ```
+   $ echo -e 'source /usr/local/opt/asdf/asdf.sh' >> ~/.bashrc
+   $ echo -e 'source /usr/local/etc/bash_completion.d' >> ~/.bashrc
+   $ source ~/.bashrc
+   ```
+
+2. Install the `asdf-kerl` plugin:
+
+   ```
+   $ asdf plugin-add erlang https://github.com/eproxus/asdf-kerl
+   ```
+
+3. Install wxMac to get wxWidgets working with Erlang:
+
+   ```
+   $ brew install wxmac
+   ```
+
+4. Install Erlang 19.3:
+
+   ```
+   $ asdf install erlang 19.3
+   ```
+
+   You can safely ignore the Java popup. Installing Java is only needed to get the Java bindings for Erlang which we will not need.
+
+5. Activate Erlang 19.3 for global use:
+
+   ```
+   $ asdf global erlang 19.3
+   ```
+
+   If you just want to this version Erlang 19.3 for your GRiSP projects, you need to activate it locally for each project:
+
+   ```
+   $ cd exampleproject
+   $ asdf local erlang 19.3
+   ```
 
 # Toolchain
 
