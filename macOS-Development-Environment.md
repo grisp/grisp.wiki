@@ -103,3 +103,41 @@ We will use both [`kerl`](https://github.com/kerl/kerl) and [`asdf`](https://git
    ☕️ Time to brew yourself a hot beverage! This build will take a long time on most machines, so have patience.
 
 Once the toolchain is built, you can leave it in that folder. We will see later how we use it when creating a GRiSP project.
+
+# Rebar and GRiSP Rebar Plugin
+
+To make it easier to create GRiSP projects, we will install the Rebar 3 plugin globally. This allows us to use the project templates bundled with the plugin.
+
+1. Install Rebar 3. We use the same location as for `was`:
+
+   ```
+   $ curl -o /usr/local/bin/rebar3 https://s3.amazonaws.com/rebar3/rebar3
+   $ chmod +x /usr/local/bin/rebar3
+   ```
+
+2. Create the global Rebar 3 configuration file and enable the Hex package management and GRiSP plugins:
+
+   ```
+   $ mkdir -p ~/.config/rebar3
+   $ open -a TextEdit ~/.config/rebar3/rebar.config
+   ```
+
+   Enter the following content for `rebar.config` (or add to the plugin list if it already exists):
+
+   ```erlang
+   {plugins, [
+       rebar3_hex,
+       rebar3_grisp
+   ]}.
+   ```
+
+3. List the available plugins to confirm the installation worked:
+
+   ```
+   $ rebar3 plugins list
+   --- Global plugins ---
+   rebar3_hex
+   rebar3_grisp
+   
+   $
+   ```
