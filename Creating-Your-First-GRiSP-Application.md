@@ -83,11 +83,11 @@ Let us create an application that uses the color LEDs already present on the boa
    % Callbacks
    -export([start/2]).
    -export([stop/1]).
-   
+
    %--- Callbacks -----------------------------------------------------------------
-   
+
    start(_Type, _Args) ->
-       robot_sup:start_link(),
+       {ok, Supervisor} = robot_sup:start_link(),
        LEDs = [1, 2],
        [grisp_led:flash(L, red, 500) || L <- LEDs],
        timer:sleep(5000),
@@ -95,7 +95,8 @@ Let us create an application that uses the color LEDs already present on the boa
        Random = fun() ->
            {rand:uniform(2) - 1, rand:uniform(2) -1, rand:uniform(2) - 1}
        end,
-       grisp_led:pattern(1, [{500, Random}]).
+       grisp_led:pattern(1, [{100, Random}]),
+       {ok, Supervisor}.
 
    stop(_State) -> ok.
    ```
