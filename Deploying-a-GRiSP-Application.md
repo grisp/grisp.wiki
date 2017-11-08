@@ -31,7 +31,7 @@ Deploying your application to an SD-card is performed by the Rebar 3 GRiSP plugi
 3. Unmount the SD-card.
 
    * On macOS, use `diskutil unmount /Volumes/GRISP`
-   * On Linux, us `umount /media/GRISP` (make sure to use the right path for your distribution)
+   * On Linux, use `umount /media/GRISP` (make sure to use the right path for your distribution)
 
 # Automate Pre- and Post-Tasks
 
