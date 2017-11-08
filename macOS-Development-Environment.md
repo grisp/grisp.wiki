@@ -60,12 +60,7 @@ We will use both [`kerl`](https://github.com/kerl/kerl) and [`asdf`](https://git
    $ asdf global erlang 19.3
    ```
 
-   If you just want to this version Erlang 19.3 for your GRiSP projects, you need to activate it locally for each project:
-
-   ```
-   $ cd exampleproject
-   $ asdf local erlang 19.3
-   ```
+   If you just want to this version Erlang 19.3 for your GRiSP projects, you need to activate it locally in each project folder: `asdf local erlang 19.3`.
 
 # Toolchain
 
