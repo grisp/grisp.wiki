@@ -16,6 +16,14 @@ We will use Homebrew as package manager for macOS, to simplify installation of c
    $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
    ```
 
+3. Create a new directory where all GRiSP related projects will be stored:
+
+   ```
+   $ mkdir GRiSP && cd GRiSP
+   ```
+
+   For the rest of the tutorials, this will be the base directory we work in.
+
 # Erlang
 
 We will use both [`kerl`](https://github.com/kerl/kerl) and [`asdf`](https://github.com/asdf-vm/asdf) to install Erlang via the [`asdf-kerl`](https://github.com/eproxus/asdf-kerl) plugin.
@@ -64,26 +72,20 @@ We will use both [`kerl`](https://github.com/kerl/kerl) and [`asdf`](https://git
 
 # Toolchain
 
-2. Create a new directory where all GRiSP related projects will be stored:
-
-   ```
-   $ mkdir GRiSP && cd GRiSP
-   ```
-
-4. Install the toolchain dependencies:
+1. Install the toolchain dependencies:
 
    ```
    $ brew install xz
    ```
 
-5. Install the Waf build tool. If you installed Homebrew above, `/usr/local/bin` is writable and on the path already:
+2. Install the Waf build tool. If you installed Homebrew above, `/usr/local/bin` is writable and on the path already:
 
    ```
    $ curl -o /usr/local/bin/waf https://waf.io/waf-2.0.2
    $ chmod +x /usr/local/bin/waf
    ```
 
-6. Clone the GRiSP toolchain:
+3. Clone the GRiSP toolchain:
 
    ```
    $ git clone https://github.com/grisp/grisp-software.git
@@ -91,7 +93,7 @@ We will use both [`kerl`](https://github.com/kerl/kerl) and [`asdf`](https://git
    $ git checkout grisp_base-1.2-beta
    ```
 
-7. Build the GRiSP toolchain.
+4. Build the GRiSP toolchain.
 
    ***NOTE***: On macOS 10.13, it is not possible to build GDB as part of the toolchain. Edit the `rtems-source-builder/rtems/config/4.12/rtems-default.bset` file and comment out the line containing GDB to disable building it. See https://github.com/grisp/grisp-software/issues/17
 
