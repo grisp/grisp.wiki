@@ -42,7 +42,7 @@ We will compile Erlang our own, to make sure everything is included and on the r
    $ git clone https://github.com/asdf-vm/asdf.git ~/.asdf --branch v0.4.0
    ```
 
-2. Configure `asdf` for your shell. We assume Bash here (instructions for other shells):
+2. Configure `asdf` for your shell. We assume Bash here:
 
    ```
    echo -e '\n. $HOME/.asdf/asdf.sh' >> ~/.bashrc
