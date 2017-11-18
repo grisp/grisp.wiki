@@ -1,6 +1,6 @@
 # Pre-setup
 
-This instructions have been tested on Ubuntu 16.04 and ond Fedora 27. Possibly they also apply to your OS.
+This instructions have been tested on Ubuntu 16.04 and on Fedora 27. Possibly they also apply to your OS.
 
 ## Install all dependencies:
 
