@@ -4,7 +4,7 @@ All instructions on this page are expected to be performed in a terminal, such a
 
 We will use Homebrew as package manager for macOS, to simplify installation of common tools. You can of course use a different package manager or install the tools manually if you prefer.
 
-1. Install macOS Command Line Developer Tools:
+1. Install macOS Command Line Developer Tools. Make sure you have xcode installed.
 
    ```
    $ xcode-select --install
@@ -38,7 +38,7 @@ We will use both [`kerl`](https://github.com/kerl/kerl) and [`asdf`](https://git
 
    ```
    $ echo -e 'source /usr/local/opt/asdf/asdf.sh' >> ~/.bashrc
-   $ echo -e 'source /usr/local/etc/bash_completion.d' >> ~/.bashrc
+   $ echo -e 'source /usr/local/etc/bash_completion.d/asdf.sh' >> ~/.bashrc
    $ source ~/.bashrc
    ```
 
@@ -60,7 +60,7 @@ We will use both [`kerl`](https://github.com/kerl/kerl) and [`asdf`](https://git
    $ asdf install erlang 19.3
    ```
 
-   You can safely ignore the Java popup. Installing Java is only needed to get the Java bindings for Erlang which we will not need.
+   You can safely ignore the Java popups. Installing Java is only needed to get the Java bindings for Erlang which we will not need.
 
 5. Activate Erlang 19.3 for global use:
 
@@ -123,6 +123,7 @@ To make it easier to create GRiSP projects, we will install the Rebar 3 plugin g
 
    ```
    $ mkdir -p ~/.config/rebar3
+   $ touch ~/.config/rebar3/rebar.config
    $ open -a TextEdit ~/.config/rebar3/rebar.config
    ```
 
