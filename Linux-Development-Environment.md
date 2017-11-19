@@ -45,8 +45,9 @@ We will compile Erlang our own, to make sure everything is included and on the r
 2. Configure `asdf` for your shell. We assume Bash here:
 
    ```
-   echo -e '\n. $HOME/.asdf/asdf.sh' >> ~/.bashrc
-   echo -e '\n. $HOME/.asdf/completions/asdf.bash' >> ~/.bashrc
+   $ echo -e '\n. $HOME/.asdf/asdf.sh' >> ~/.bashrc
+   $ echo -e '\n. $HOME/.asdf/completions/asdf.bash' >> ~/.bashrc
+   $ source ~/.bashrc
    ```
 
 3. Install Erlang 19.3:   
