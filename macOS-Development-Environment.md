@@ -38,7 +38,7 @@ We will use both [`kerl`](https://github.com/kerl/kerl) and [`asdf`](https://git
 
    ```
    $ echo -e 'source /usr/local/opt/asdf/asdf.sh' >> ~/.bashrc
-   $ echo -e 'source /usr/local/etc/bash_completion.d/asdf.sh' >> ~/.bashrc
+   $ echo -e 'source /usr/local/etc/bash_completion.d/asdf.bash' >> ~/.bashrc
    $ source ~/.bashrc
    ```
 
