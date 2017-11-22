@@ -6,5 +6,5 @@ Welcome to the GRiSP wiki!
 * [[Creating Your First GRiSP Application]]
 * [[Deploying a GRiSP Application]]
 * [[Connecting to the Serial Erlang Shell]]
-* [[Wireless Remote Erlang Shell]]
+* [[Connecting over WiFI]]
 * [[Creating a New PMOD Driver]]
