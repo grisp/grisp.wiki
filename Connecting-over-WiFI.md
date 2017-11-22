@@ -69,6 +69,26 @@ hostname = my_grisp_board
 
 Replace `MyCookie` with a cookie that you want to use, and set a `hostname` under `[network]`.
 
+With that configuration the board will try to connect to the first open WiFi network it will find.
+
+### WPA
+
+If you want to connect to an encrypted network add the following line to the `[network]` section:
+
+```
+wpa=wpa_supplicant.conf
+```
+
+And add a file called `wpa_supplicant.conf` to the root directory of your SD-card, or place it within `grisp/grisp_base/files` of your project to copy it automaticly upon deploy. It contains WiFi configuration in the following form:
+
+```
+network={
+    ssid="mynetwork"
+    key_mgmt=WPA-PSK
+    psk="secret"
+}
+```
+
 # Deploy
 
 Deploy your release as usual:
