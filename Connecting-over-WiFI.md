@@ -8,11 +8,11 @@ Add the Erlang implementation of EPMD as a dependency to you GRiSP project:
 ```erlang
 {deps, [
     grisp,
-    {epmd, ?URL}
+    {epmd, {git, "https://github.com/erlang/epmd", {ref, "4d1a59"}}}
 ]}.
 ```
 
-You also need to include EPMD into the release:
+You also need to include the EPMD application into the release:
 
 ```erlang
 {relx, [
