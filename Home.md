@@ -7,5 +7,7 @@ Welcome to the GRiSP wiki!
 * [[Deploying a GRiSP Application]]
 * [[Connecting over Serial]]
 * [[Connecting over WiFI]]
+
+## Advanced
 * [[Creating a New PMOD Driver]]
 * [[Updating Boot Loader]]
