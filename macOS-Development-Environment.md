@@ -4,10 +4,12 @@ All instructions on this page are expected to be performed in a terminal, such a
 
 We will use Homebrew as package manager for macOS, to simplify installation of common tools. You can of course use a different package manager or install the tools manually if you prefer.
 
-1. Install macOS Command Line Developer Tools. Make sure you have xcode installed.
+1. Install macOS Command Line Developer Tools. Run the following command and wait for a popup asking you to install the command line tools:
 
    ```
    $ xcode-select --install
+   xcode-select: note: install requested for command line developer tools
+   $
    ```
 
 2. [Install Homebrew](https://brew.sh) (if not already installed):
