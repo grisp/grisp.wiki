@@ -8,3 +8,4 @@ Welcome to the GRiSP wiki!
 * [[Connecting over Serial]]
 * [[Connecting over WiFI]]
 * [[Creating a New PMOD Driver]]
+* [[Updating Boot Loader]]
