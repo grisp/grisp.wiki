@@ -92,7 +92,6 @@ We will use both [`kerl`](https://github.com/kerl/kerl) and [`asdf`](https://git
    ```
    $ git clone https://github.com/grisp/grisp-software.git
    $ cd grisp-software
-   $ git checkout grisp_base-1.2-beta
    ```
 
 4. Build the GRiSP toolchain.
