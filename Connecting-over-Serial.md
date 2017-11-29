@@ -18,7 +18,7 @@ $ ls /dev/*usb*
 
 We want the TTY devices, and specifically the second one (the first is the debugging interface). In this example the serial number of the GRiSP board is `0103`, and the device we want is `/dev/tty.usbserial-001031`.
 
-# Connect
+# Connecting
 
 To connect we use `screen`:
 
