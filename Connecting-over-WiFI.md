@@ -67,7 +67,7 @@ Create a new file at `grisp/grisp_base/files/erl_inetrc` with the contents:
 {lookup, [file, native]}.
 ```
 
-where `{X,X,X,X}` is replaced with the IP-number of your development host that you want to connect to (e.g. `{192,168,1,103}`) and `"Host"` is replaced with the hostname of that machine (e.g. `"MyLaptop"`).
+where `{X,X,X,X}` is replaced with the IP-number of your development host that you want to connect from (e.g. `{192,168,1,103}`) and `"Host"` is replaced with the hostname of that machine (e.g. `"MyLaptop"`).
 
 ## GRiSP INI
 
