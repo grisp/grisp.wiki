@@ -1,9 +1,12 @@
-# Configuration
+We will use the project created in [[Creating Your First GRiSP Application]] as a base for this tutorial.
 
+# Configuration
 
 ## Rebar
 
-Add the Erlang implementation of EPMD as a dependency to you GRiSP project:
+First, we need to add the native Erlang implementation of Erlang Port Mapping Daemon (EPMD) as a dependency to our project. This is because the EPMD that ships with Erlang by default is running as a separate process, which is not possible on the GRiSP board since we are running Erlang as the kernel itself.
+
+Update `rebar.config` and add the Erlang implementation of EPMD as a dependency to you GRiSP project:
 
 ```erlang
 {deps, [
@@ -12,7 +15,7 @@ Add the Erlang implementation of EPMD as a dependency to you GRiSP project:
 ]}.
 ```
 
-You also need to include the EPMD application into the release:
+You also need to include the EPMD application into the release further down in `rebar.config`:
 
 ```erlang
 {relx, [
