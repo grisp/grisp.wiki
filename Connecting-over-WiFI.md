@@ -149,10 +149,16 @@ Connecting an external node can be done either via pure Erlang, or using Rebar.
 
 ### Rebar
 
-To use Rebar to connect, start a shell and give it a node name and use the same cookie as above.
+Because we don't want to start the GRiSP runtime locally, we have to tell Rebar to not start any applications (by default, all applications included in the release gets started). Add the following to your `rebar.config`:
+
+```erlang
+{shell, [{apps, []}]}.
+```
+
+To connect, start a shell and give it a node name and use the same cookie as above.
 
 ```
-$ rebar3 shell --sname my_dev_node --setcookie MyCookie
+$ rebar3 as test shell --sname my_dev_node --setcookie MyCookie
 ```
 
 Once the shell is connected, connect to the GRiSP node. When this is done, you can remotely load modules:
@@ -162,13 +168,22 @@ Once the shell is connected, connect to the GRiSP node. When this is done, you c
 pong
 (my_dev_node@Host)2> nodes().
 [my_project@my_grisp_board]
-(my_dev_node@Host)3> nl(my_module).
 abcast
 ```
 
 If you see `pong` when connecting and `abcast` when loading the module on the connected nodes, you should have successfully loaded that module on the GRiSP board.
 
-***TIP:*** Use `r3:do(compile)` in the Rebar shell to recompile and load your module locally, then use `nl/1` to load it remotely.
+***TIP:*** Use `r3:do(compile)` in the Rebar shell to recompile and load your module locally, then use `nl/1` to load it remotely. Example:
+
+```erlang
+(my_dev_node@Host)3> r3:do(compile).
+Verifying dependencies...
+Compiling grisp
+Compiling my_project
+ok
+(my_dev_node@Host)4> nl(my_module).
+abcast
+```
 
 ### Pure Erlang
 
