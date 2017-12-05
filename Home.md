@@ -1,6 +1,8 @@
 Welcome to the GRiSP wiki!
 
-# Tutorials
+# Help
+
+## Tutorials
 
 * [[Setting Up a Development Environment]]
 * [[Creating Your First GRiSP Application]]
@@ -8,6 +10,10 @@ Welcome to the GRiSP wiki!
 * [[Connecting over Serial]]
 * [[Connecting over WiFI]]
 
-## Advanced
+## Advanced Tutorials
 * [[Creating a New PMOD Driver]]
 * [[Updating Boot Loader]]
+
+## FAQ
+
+* [[Frequently Asked Questions]]
