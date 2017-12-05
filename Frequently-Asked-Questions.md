@@ -9,3 +9,17 @@ More information: https://github.com/erlang/rebar3/pull/1650
 Yes, you can. GRiSP runs a normal Erlang VM on the hardware and nothing prevents it from executing Elixir and Elixir applications (since they compile to Erlang byte code). 
 
 Currently, there is no tooling to help you deploy Elixir applications. A release created with Elixir that uses the Rebar 3 built Erlang Run-Time System (ERTS) should work out of the box. See [Build OTP for GRiSP](https://github.com/grisp/rebar3_grisp#build-otp-for-grisp) in the [`rebar3_grisp` plugin README](https://github.com/grisp/rebar3_grisp).
+
+### Is it possible to run the GRiSP runtime on my local computer?
+
+Yes, with some tweaking. The GRiSP runtime has an emulation layer implement as part of its test code. If you check out the GRiSP runtime, you can run `rebar3 as test shell` to start it in emulated mode. This will use the `config/test.config` file when starting the Rebar shell which will replace the low-level driver implementations with emulated ones. If you want to be able to do this for your own project which depends on the GRiSP runtime, you need to copy the `config/test.config` file to your project, and add the following to your `rebar.config`:
+
+```
+{profiles, [
+    {test, [
+        {shell, [
+            {config, "config/test.config"}
+        ]}
+    ]}
+]}.
+```
