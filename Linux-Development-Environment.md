@@ -7,7 +7,7 @@ This instructions have been tested on Ubuntu 16.04 and on Fedora 27. Possibly th
 ### Ubuntu 16.04
 
 ```
-sudo apt-get install build-essential git unzip zlib1g-dev bison flex texinfo curl automake autoconf libreadline-dev libncurses-dev libssl-dev libyaml-dev libxslt-dev libffi-dev libtool unixodbc-dev python2.7-dev python-minimal
+sudo apt-get install build-essential git unzip python-minimal zlib1g-dev bison flex texinfo curl automake autoconf libreadline-dev libncurses-dev libssl-dev libyaml-dev libxslt-dev libffi-dev libtool unixodbc-dev python2.7-dev python-minimal
 ```
 
 Install the Waf build tool
