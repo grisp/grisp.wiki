@@ -1,0 +1,1 @@
+To update the boot loader to the latest version, please follow [the instructions in the toolchain repository](https://github.com/grisp/grisp-software#updating-the-boot-loader).
