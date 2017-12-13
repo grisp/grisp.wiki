@@ -12,8 +12,16 @@ These are features that we will be working on next, most likely in the coming 3-
 
   To make this work we need to have a reliable build infrastructure, both on the tooling side and on server side. The tooling needs to figure out for a project, which version to use and to make a custom build in case custom drivers are included. On the server side we need to build the versions for various platforms, and serve the correct versions to users.
 
+* **Elixir**
+
+  * Offer an optional Elixir shell
+  * Support Elixir apps
+  * Integrate our toolchain into Elixir build tools
+
 # For the Future
 
 These are features that we want to do, and that are on our backlog, but with no set date. In general, they have a lower priority than the features above (or are wildly more complex).
 
-* 
+* **Deploy over Network**
+
+  At the moment it is possible to reload single modules over the network or to deploy applications on a SD card. We want to easily deploy applications over the network, possibly with appup/relup support and integration into our rebar3 plugin.
