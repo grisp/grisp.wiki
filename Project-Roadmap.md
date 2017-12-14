@@ -20,6 +20,10 @@ These are features that we will be working on next, most likely in the coming 3-
 
 These are features that we want to do, and that are on our backlog, but with no set date. In general, they have a lower priority than the features above (or are wildly more complex).
 
+* **Erlang RTEMS library**
+
+  We want to have even more control over the board and fully utilize capabilities RTEMS provides to us. An Erlang library should give access to the RTEMS shell and more OS functions like reboot and shutdown. Also operating system information such as CPU und memory usage will be accessible.
+
 * **Deploy Over Network**
 
   At the moment it is possible to reload single modules over the network via normal distributed Erlang or to deploy applications onto an SD card and restart the board manually. It should be easy to deploy applications over the network, preferably with appup/relup support and integration into our Rebar 3 plug-in.
