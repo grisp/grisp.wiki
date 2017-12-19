@@ -95,7 +95,7 @@ With that configuration the board will try to connect to the first open WiFi net
 If you want to connect to an encrypted network add the following line to the `[network]` section:
 
 ```
-wpa=wpa_supplicant.conf
+wpa = wpa_supplicant.conf
 ```
 
 And add a file called `wpa_supplicant.conf` to the root directory of your SD-card, or place it within `grisp/grisp_base/files` of your project to copy it automaticly upon deploy. It contains WiFi configuration in the following form:
