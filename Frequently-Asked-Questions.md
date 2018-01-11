@@ -1,3 +1,5 @@
+# FAQ for the GRiSP Project
+
 * [Rebar 3 crashes when deploying my project. What should I do?](#rebar-3-crashes-when-deploying-my-project-what-should-i-do)
 * [Can I run Elixir applications on GRiSP?](#can-i-run-elixir-applications-on-grisp)
 * [Is it possible to run the GRiSP runtime on my local computer?](#is-it-possible-to-run-the-grisp-runtime-on-my-local-computer)
