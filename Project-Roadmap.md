@@ -2,11 +2,15 @@
 
 These are features that we will be working on next, most likely in the coming 3-9 months timeframe.
 
-* **Support for Erlang 20+**  DONE we are on 20.2 now with crypto support
+* ~~**Support for Erlang 20+**~~
+
+  Status: **DONE** We are on 20.2 and supporting crypto.
 
   Currently we only support 19.3 because that what we initially built. We have a few general modifications to the make system for Erlang and some added cross-compilation support for RTEMS as a target that we want to merge with Erlang/OTP. This will make it easier to support newer versions of Erlang in the futures as well.
 
-* **Elixir Support**  DONE
+* **Elixir Support**
+
+  Status: _Tested. We have verified it is possible to run Elixir software on GRiSP, but no tooling exists yet._
 
   We want first-class support for running Elixir applications on GRiSP. A Mix plug-in is planned that will create Elixir releases deployable on GRiSP. The GRiSP board will boot into an Elixir shell. To do this, we need to make a common library that builds and deploys GRiSP application, that is used by both the Rebar 3 and Mix plug-ins.
 
