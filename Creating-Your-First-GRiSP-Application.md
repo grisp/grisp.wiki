@@ -20,38 +20,29 @@
    $ cd robot
    ```
 
-2. Add the path to the toolchain installation in `rebar.config`
+2. Add the path to the toolchain installation in `rebar.config` under `{grisp, [{toolchain, [{root, ...}]}]}`:
 
    ```erlang
-   {deps, [grisp]}.
-
-   {plugins, [rebar3_grisp]}.
-
-   {erl_opts, [debug_info]}.
+   % ...
 
    {grisp, [
-       {otp_release, "19"},
-       {deploy, [
-           {destination, "/tmp/sd_card"}
-       ]},
+       % ...
        {toolchain, [
            {root, "/PATH/TO/GRiSP/grisp-software/rtems-install/rtems-4.12"}
        ]}
    ]}.
 
-   {relx, [
-       {release, {robot, "0.1.0"}, [robot]}
-   ]}.
+   % ...
    ```
 
-   The path `"/PATH/TO/GRiSP/grisp-software/rtems-install/rtems-4.12"` needs to point to where you have your toolchain installed with the sub path `/rtems-install/rtems-4.12` added on. Because of how the toolchain works currently, the path has to be a full path (e.g. starting with `/Users/you/GRiSP` on macOS or `/home/you/GRiSP` on linux) 
+   The path `"/PATH/TO/GRiSP/grisp-software/rtems-install/rtems-4.12"` needs to point to where you have your toolchain installed with the sub path `/rtems-install/rtems-4.12` added on. Because of how the toolchain works currently, the path has to be a full path (e.g. starting with `/Users/you/GRiSP` on macOS or `/home/you/GRiSP` on Linux)
 
 3. The next step is to build Erlang for the GRiSP board itself:
 
    ```
    $ rebar3 grisp build
    ===> Verifying dependencies...
-   ===> Checking out Erlang/OTP 19.3.6
+   ===> Checking out Erlang/OTP 20.2
    * Cloning...  (this may take a while)
    ===> Preparing GRiSP code
    * Copying C code...
