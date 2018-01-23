@@ -28,7 +28,7 @@ We will use Homebrew as package manager for macOS, to simplify installation of c
 
 # Erlang
 
-We will use both [`kerl`](https://github.com/kerl/kerl) and [`asdf`](https://github.com/asdf-vm/asdf) to install Erlang via the [`asdf-kerl`](https://github.com/eproxus/asdf-kerl) plugin.
+We will use [`asdf`](https://github.com/asdf-vm/asdf) to install Erlang via the [`asdf-erlang`](https://github.com/asdf-vm/asdf-erlang) plugin.
 
 1. Install `kerl` and `asdf`:
 
@@ -36,7 +36,7 @@ We will use both [`kerl`](https://github.com/kerl/kerl) and [`asdf`](https://git
    $ brew install kerl asdf
    ```
 
-2. Configure `asdf` for your shell. We assume Bash here (instructions for other shells):
+2. Configure `asdf` for your shell. We assume Bash and Homebrew here ([instructions for other shells](https://github.com/asdf-vm/asdf#setup)):
 
    ```
    $ echo -e 'source /usr/local/opt/asdf/asdf.sh' >> ~/.bashrc
@@ -44,33 +44,33 @@ We will use both [`kerl`](https://github.com/kerl/kerl) and [`asdf`](https://git
    $ source ~/.bashrc
    ```
 
-2. Install the `asdf-kerl` plugin:
+2. Install the `asdf-erlang` plugin:
 
    ```
-   $ asdf plugin-add erlang https://github.com/eproxus/asdf-kerl
+   $ asdf plugin-add erlang
    ```
 
-3. Install wxMac to get wxWidgets working with Erlang:
+3. _(optional)_ Install wxMac to get wxWidgets working with Erlang:
 
    ```
    $ brew install wxmac
    ```
 
-4. Install Erlang 19.3:
+4. Install Erlang 20.2:
 
    ```
-   $ asdf install erlang 19.3
+   $ asdf install erlang 20.2
    ```
 
    You can safely ignore the Java popups. Installing Java is only needed to get the Java bindings for Erlang which we will not need.
 
-5. Activate Erlang 19.3 for global use:
+5. Activate Erlang 20.2 for global use:
 
    ```
-   $ asdf global erlang 19.3
+   $ asdf global erlang 20.2
    ```
 
-   If you just want to this version Erlang 19.3 for your GRiSP projects, you need to activate it locally in each project folder: `asdf local erlang 19.3`.
+   If you just want Erlang 20.2 for your GRiSP projects only, you need to activate it locally in each project folder: `asdf local erlang 20.2`.
 
 # Toolchain
 
@@ -80,23 +80,16 @@ We will use both [`kerl`](https://github.com/kerl/kerl) and [`asdf`](https://git
    $ brew install xz
    ```
 
-2. Install the Waf build tool. If you installed Homebrew above, `/usr/local/bin` is writable and on the path already:
-
-   ```
-   $ curl -o /usr/local/bin/waf https://waf.io/waf-2.0.2
-   $ chmod +x /usr/local/bin/waf
-   ```
-
-3. Clone the GRiSP toolchain:
+2. Clone the GRiSP toolchain:
 
    ```
    $ git clone https://github.com/grisp/grisp-software.git
    $ cd grisp-software
    ```
 
-4. Build the GRiSP toolchain.
+3. Build the GRiSP toolchain.
 
-   ***NOTE***: On macOS 10.13, it is not possible to build GDB as part of the toolchain. Edit the `rtems-source-builder/rtems/config/4.12/rtems-default.bset` file and comment out the line containing GDB to disable building it. See https://github.com/grisp/grisp-software/issues/17
+   _**NOTE**: On macOS 10.13, it is not possible to build GDB as part of the toolchain. Edit the `rtems-source-builder/rtems/config/4.12/rtems-default.bset` file and comment out the line containing GDB to disable building it. See https://github.com/grisp/grisp-software/issues/17_
 
    Enter the `grisp-software` directory and start the build script:   
 
@@ -113,7 +106,7 @@ Once the toolchain is built, you can leave it in that folder. We will see later 
 
 To make it easier to create GRiSP projects, we will install the Rebar 3 plugin globally. This allows us to use the project templates bundled with the plugin.
 
-1. Install Rebar 3. We use the same location as for `was`:
+1. Install Rebar 3. If you installed Homebrew above, `/usr/local/bin` is writable and on the path already:
 
    ```
    $ curl -o /usr/local/bin/rebar3 https://s3.amazonaws.com/rebar3/rebar3
@@ -139,7 +132,7 @@ To make it easier to create GRiSP projects, we will install the Rebar 3 plugin g
 
 3. List the available plugins to confirm the installation worked:
 
-   ```
+   ```sh
    $ rebar3 plugins list
    --- Global plugins ---
    rebar3_hex
