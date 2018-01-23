@@ -39,7 +39,7 @@ We will compile Erlang our own, to make sure everything is included and on the r
 
 1. Get it
    ```
-   $ git clone https://github.com/asdf-vm/asdf.git ~/.asdf --branch v0.4.0
+   $ git clone https://github.com/asdf-vm/asdf.git ~/.asdf --branch v0.4.1
    ```
 
 2. Configure `asdf` for your shell. We assume Bash here:
@@ -50,23 +50,22 @@ We will compile Erlang our own, to make sure everything is included and on the r
    $ source ~/.bashrc
    ```
 
-3. Install Erlang 19.3:   
+3. Install Erlang 20.2:
 
    ```
    $ asdf plugin-add erlang
-   $ asdf install erlang 19.3
+   $ asdf install erlang 20.2
    ```
 
-4. Activate Erlang 19.3 for global use:
+4. Activate Erlang 20.2 for global use:
 
    ```
-   $ asdf global erlang 19.3
+   $ asdf global erlang 20.2
    ```
 
-   If you just want to this version Erlang 19.3 for your GRiSP projects, you need to activate it locally in your project folder: `asdf local erlang 19.3`.
+   If you just want Erlang 20.2 for your GRiSP projects only, you need to activate it locally in each project folder: `asdf local erlang 20.2`.
 
 # Toolchain
-
 
 1. Clone the GRiSP toolchain:
 
@@ -76,7 +75,6 @@ We will compile Erlang our own, to make sure everything is included and on the r
    ```
 
 2. Build the GRiSP toolchain.
-
 
    ```
    $ ./build/build.sh
@@ -98,7 +96,7 @@ To make it easier to create GRiSP projects, we will install the Rebar 3 plugin g
    $ chmod +x ~/bin/rebar3
    ```
 
-   Or you can also [build it yourself](https://github.com/erlang/rebar3). But make sure you build it with an older or equal version of Erlang that you use for your GRiSP projects (currently 19.3.6), otherwise you will get strange errors.
+   Or you can also [build it yourself](https://github.com/erlang/rebar3). But make sure you build it with an older or equal version of Erlang that you use for your GRiSP projects (currently 20.2), otherwise Rebar will not work since the byte code will be newer than what that Erlang version supports.
 
 2. Create the global Rebar 3 configuration file and enable the Hex package management and GRiSP plugins:
 
