@@ -1,15 +1,9 @@
 # FAQ for the GRiSP Project
 
-* [Rebar 3 crashes when deploying my project. What should I do?](#rebar-3-crashes-when-deploying-my-project-what-should-i-do)
 * [Can I run Elixir applications on GRiSP?](#can-i-run-elixir-applications-on-grisp)
 * [Is it possible to run the GRiSP runtime on my local computer?](#is-it-possible-to-run-the-grisp-runtime-on-my-local-computer)
 * [I cannot find the USB device under `/dev` used to connect over Serial. What should I do?](#i-cannot-find-the-usb-device-under-dev-used-to-connect-over-serial-what-should-i-do)
-
-### Rebar 3 crashes when deploying my project. What should I do?
-
-Currently there is a bug in Rebar 3 in versions 3.4.7 and later that prevents the same plugin from being included both locally in the project `rebar.config` and globally in `~/.config/rebar3/rebar.config`. To work around this, either use Rebar 3.4.6 or earlier, or remove the plugin in your local project `rebar.config` for now, until the problem is fixed.
-
-More information: https://github.com/erlang/rebar3/pull/1650
+* [Rebar 3 crashes when deploying my project. What should I do?](#rebar-3-crashes-when-deploying-my-project-what-should-i-do)
 
 ### Can I run Elixir applications on GRiSP?
 
@@ -36,3 +30,9 @@ Yes, with some tweaking. The GRiSP runtime has an emulation layer implement as p
 First, make sure that the USB cable is plugged in correctly and that the board has power (the LEDs should light up when it is connected). If you still cannot find the device, try with a different USB cable. You need to use a cable that is capable of data transfers, not only power. When in doubt, choose a cable from a respected brand or a one that comes from an existing mobile device or similar that you know works.
 
 Sometimes it is necessary to install FTDI drivers for the chip that is on the board, FT2232D. The drivers can be found [here](http://www.ftdichip.com/Drivers/D2XX.htm). Note that this is not needed on all operating systems and versions, only some and we have not figured out which yet.
+
+### Rebar 3 crashes when deploying my project. What should I do?
+
+Currently there is a bug in Rebar 3 version 3.4.7 that prevents the same plugin from being included both locally in the project `rebar.config` and globally in `~/.config/rebar3/rebar.config`. To work around this, either use Rebar 3.4.6 or 3.5.0 or later (a temporary workaround is to remove the plugin in your local project `rebar.config`).
+
+More information: https://github.com/erlang/rebar3/pull/1686
