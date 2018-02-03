@@ -28,10 +28,15 @@ $ screen <device> 115200
 
 Where `<device>` is the full path to the device discovered above and `115200` is the baud rate we need to use.
 
+While `screen` is quite handy because it literally runs everywhere a nice commercial alternative on Mac OSX is [Serial.app](https://www.decisivetactics.com/products/serial/)
+
 ## Linux
 
 Some distributions require you to run `screen` with `sudo`. Some distributions require users to be in the `dialaut` system group.
 
 # Notes
 
-There is still a bug which prevents typed symbols from appearing in the Erlang shell until you press enter. At the moment you will have to work "blind" when tying characters or [connect over the network](https://github.com/grisp/grisp/wiki/Wireless-Remote-Erlang-Shell).
+There is still a bug which prevents typed text from appearing in the Erlang shell until you press enter. At the moment you will have to work "blind" when tying characters or [connect over the network](https://github.com/grisp/grisp/wiki/Wireless-Remote-Erlang-Shell).  Having a Editor buffer ready from where Erlang command-lines can be cut&pasted is also handy.
+
+Also [Serial.app](https://www.decisivetactics.com/products/serial/) has a `Echo typed characters` option in its Terminal Settings (Terminal -> Settings... -> Terminal Settings) which helps a lot unless the bug is fixed.
+We are moving towards the termios driver from FreeBSD instead of the RTEMS built in one which will have no such issue.
