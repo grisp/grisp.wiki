@@ -29,7 +29,7 @@ Yes, with some tweaking. The GRiSP runtime has an emulation layer implement as p
 
 First, make sure that the USB cable is plugged in correctly and that the board has power (the LEDs should light up when it is connected). If you still cannot find the device, try with a different USB cable. You need to use a cable that is capable of data transfers, not only power. When in doubt, choose a cable from a respected brand or a one that comes from an existing mobile device or similar that you know works.
 
-Sometimes it is necessary to install FTDI drivers for the chip that is on the board, FT2232D. The drivers can be found [here](http://www.ftdichip.com/Drivers/D2XX.htm). Note that this is not needed on all operating systems and versions, only some and we have not figured out which yet.
+Sometimes it is necessary to install FTDI drivers for the chip that is on the board, FT2232D. The drivers can be found [here](http://www.ftdichip.com/Drivers/VCP.htm) ([installation instructions](http://www.ftdichip.com/Support/Documents/InstallGuides.htm)). Note that this is not needed on all operating systems and versions, only some and we have not figured out which yet.
 
 ### Rebar 3 crashes when deploying my project. What should I do?
 
