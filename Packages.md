@@ -18,8 +18,30 @@ The file name should be `grisp_otp_build_<VERSION>.tar.gz` where `<VERSION>` is 
 
 ## Downloading
 
+Archives will be put on an DigitalOcean Spaces bucket and be publicly available via HTTP/HTTPS. The address for a packages will be `https://endpoint.example.com/packages/otp/build/grisp_otp_build_<VERSION>.tar.gz`.
+
+### Rebar Configuration
+
+The Rebar configuration semantics are changed to allow for package downloads to be the default. The toolchain path is moved into a `build` key, and only if this key exists a source build will be performed. If it doesn't exist, the version configured for OTP will be used to download the right package.
+
+Example:
+
+```erlang
+{grisp, [
+    {otp, [{version, "20.2"}]},
+    {deploy, [{destination, "/Volumes/GRISP"}]},
+    {build, [ % Source only built if this exists
+        {toolchain, [{directory, "PATH/TO/TOOLCHAIN"}]}
+    ]}
+]}.
+```
+
 ### Caching
+
+Once the packages is downloaded, it is to be placed in `$HOME/.cache/grisp/packages/otp/build/grisp_otp_build_<VERSION>.tar.gz`. If a package already exists when downloading, an MD5 sum should be calculated for the existing cached package and used in the `ETag` header when requesting the same package version from the repository. If the packages is newer in the repository, a new version should be downloaded and replace the current cached one.
 
 ### Placement
 
-### Rebar Configuration
+Packages should be extracted from the cache to the `_grisp/otp/<VERSION>/package` folder. If the folder already exists, it should only be replaced with a new extraction if the folder modification time is older than the cached archive.
+
+The `deploy` task should be updated to figure out if OTP is built from source or from package and use the correct folder when creating the release.
