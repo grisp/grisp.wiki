@@ -4,7 +4,7 @@
 
 The OTP installation is compressed into a single `.tar.gz` archive. The following will be stripped out before creating the archive:
 
-* `erts-*/bin/beam` (since we use `beam.bin`) peer: I would keep that since it contains the debug symbols if needed
+* `erts-*/bin/beam` (since we use `beam.bin`) *peer: I would keep that since it contains the debug symbols if needed*
 * `erts-*/{include,lib,src,man,doc}` folders
 * `usr` folder
 * `bin/{erl,start_erl,start,epmd}` files
@@ -12,11 +12,11 @@ The OTP installation is compressed into a single `.tar.gz` archive. The followin
 
 The following can be investigated to further minimize the size of packages:
 
-* compression of `lib/*` app folders into `.ez` archives (could speed up booting of VM as well) peer: would do that later after we verified it really speeds up booting)
+* compression of `lib/*` app folders into `.ez` archives (could speed up booting of VM as well) *peer: would do that later after we verified it really speeds up booting)*
 
 The file name should be `grisp_otp_build_<VERSION>.tar.gz` where `<VERSION>` is the OTP version string used in `rebar.config` (see [Rebar Configuration](#rebar-configuration)).
 
-peer: shouldn’t this also depend on at least the grisp app version too?  Another possibility would be to have a hash over all files that would be copied into otp (e.g. sorted and makng sure the filenames are hashed too, and the hash being done using a defined order over the files e.g. sorted path ames)
+*peer: shouldn’t this also depend on at least the grisp app version too?  Another possibility would be to have a hash over all files that would be copied into otp (e.g. sorted and makng sure the filenames are hashed too, and the hash being done using a defined order over the files e.g. sorted path names)*
 
 ## Downloading
 
