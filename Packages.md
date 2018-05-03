@@ -45,3 +45,7 @@ Once the packages is downloaded, it is to be placed in `$HOME/.cache/grisp/packa
 Packages should be extracted from the cache to the `_grisp/otp/<VERSION>/package` folder. If the folder already exists, it should only be replaced with a new extraction if the folder modification time is older than the cached archive.
 
 The `deploy` task should be updated to figure out if OTP is built from source or from package and use the correct folder when creating the release.
+
+## Plug-In Behavior
+
+The `deploy` task should be enhanced to automatically download the archived OTP build. If building from source is configured, the `deploy` plugin should fail if there is no OTP install in `_grisp/otp/<VERSION>/install` and require running `rebar3 grisp build` manually before.
