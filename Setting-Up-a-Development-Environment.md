@@ -10,4 +10,5 @@ For more detailed guides, see the following pages:
 
 * [[macOS Development Environment]]
 * [[Linux Development Environment]]
-* [[Building the VM from source]]
+
+For the requirements for building the VM from source, see [[Building the VM from source]].
