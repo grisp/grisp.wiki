@@ -15,7 +15,6 @@ Welcome to the GRiSP wiki!
 * [[Connecting over WiFI]]
 
 ## Advanced Tutorials
-* [[Creating a New PMOD Driver]]
 * [[Updating Boot Loader]]
 * [[Build Boot Loader]]
 * [[Building the VM from Source]]
