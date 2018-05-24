@@ -11,19 +11,23 @@ Deploying your application to an SD-card is performed by the Rebar 3 GRiSP plugi
 2. Run the `deploy` task in the GRiSP plugin:
 
    ```
-   $ rebar3 grisp deploy --relname robot --relvsn 0.1.0
-   ===> [{relname,"robot"},{relvsn,"0.1.0"},{force,false}]
+   $ rebar3 grisp deploy -n robot -v 0.1.0
    ===> Verifying dependencies...
-   ===> Compiling robot
+   ===> [{relname,"robot"},{relvsn,"0.1.0"},{force,false}]
+   * Downloading prebuilt OTP package
+   * Cached file is up to date
+   * Current package up to date
+   ===> Verifying dependencies...
+   ===> Compiling foobar
    ===> Starting relx build process ...
    ===> Resolving OTP Applications from directories:
-           GRiSP/robot/_build/grisp/lib
-           GRiSP/robot/_grisp/otp/19.3.6/install
-           GRiSP/robot/_build/grisp/rel
-   ===> Resolved robot-0.1.0
-   ===> Including Erts from GRiSP/robot/_grisp/otp/19.3.6/install
+             foobar/_build/grisp/lib
+             ~/.cache/grisp/packages/otp/build/grisp_otp_build_20.2_130a2bff8b12eef72c7fac699b012e81c33bcb49cc2318706e9f07e0b4a4726
+             foobar/_build/grisp/rel
+   ===> Resolved foobar-0.1.0
+   ===> Including Erts from ~/.cache/grisp/packages/otp/build/grisp_otp_buld_20.2_130a2b8ff8b12eef72c7fac699b012e81c33bcb49cc2318706e9f07e0b4a4726
    ===> release successfully created!
-   ===> Deploying robot-0.1.0 to /tmp/sd_card
+   ===> Deploying foobar-0.1.0 to /Volumes/GRISP
    * Copying files...
    * Copying release...
    ```
