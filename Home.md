@@ -18,6 +18,7 @@ Welcome to the GRiSP wiki!
 * [[Creating a New PMOD Driver]]
 * [[Updating Boot Loader]]
 * [[Build Boot Loader]]
+* [[Building the VM from Source]]
 
 ## FAQ
 
