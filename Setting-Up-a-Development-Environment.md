@@ -12,3 +12,7 @@ For more detailed guides, see the following pages:
 * [[Linux Development Environment]]
 
 For the requirements for building the VM from source, see [[Building the VM from source]].
+
+# Next Step
+
+Continue with the guide [[Deploying a GRiSP Application]].
