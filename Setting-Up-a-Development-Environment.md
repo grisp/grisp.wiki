@@ -15,4 +15,4 @@ For the requirements for building the VM from source, see [[Building the VM from
 
 # Next Step
 
-Continue with the guide [[Deploying a GRiSP Application]].
+Continue with the guide [[Creating Your First GRiSP Application]].
