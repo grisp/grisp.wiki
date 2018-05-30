@@ -168,10 +168,7 @@ Once the shell is connected, connect to the GRiSP node. When this is done, you c
 pong
 (my_dev_node@Host)2> nodes().
 [my_project@my_grisp_board]
-abcast
 ```
-
-If you see `pong` when connecting and `abcast` when loading the module on the connected nodes, you should have successfully loaded that module on the GRiSP board.
 
 ***TIP:*** Use `r3:do(compile)` in the Rebar shell to recompile and load your module locally, then use `nl/1` to load it remotely. Example:
 
@@ -184,6 +181,8 @@ ok
 (my_dev_node@Host)4> nl(my_module).
 abcast
 ```
+
+If you see `pong` when connecting and `abcast` when loading the module on the connected nodes, you should have successfully hot code loaded that module over Wi-Fi on the GRiSP board.
 
 ### Pure Erlang
 
