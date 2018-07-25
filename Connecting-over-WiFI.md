@@ -98,7 +98,7 @@ If you want to connect to an encrypted network add the following line to the `[n
 wpa = wpa_supplicant.conf
 ```
 
-And add a file called `wpa_supplicant.conf` to the root directory of your SD-card, or place it within `grisp/grisp_base/files` of your project to copy it automaticly upon deploy. It contains WiFi configuration in the following form:
+Then add the file `grisp/grisp_base/files/wpa_supplicant.conf` with the following contents:
 
 ```
 network={
@@ -107,6 +107,8 @@ network={
     psk="secret"
 }
 ```
+
+`ssid` should contain the exact case sensitive name of the network you want to join and `psk` is the password. This configuration examples assumes a wireless network with WPA Personal security.
 
 # Deploy
 
