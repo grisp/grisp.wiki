@@ -13,7 +13,7 @@ To build a VM from source you need the following pre-requisites:
        % ...
        {build, [
            {toolchain, [
-               {directory, "/PATH/TO/GRiSP/grisp-software/rtems-install/rtems-4.12"}
+               {directory, "/PATH/TO/GRiSP/grisp-software/rtems-install/rtems/5"}
            ]}
        ]}.
 
