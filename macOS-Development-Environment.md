@@ -89,8 +89,6 @@ We will use [`asdf`](https://github.com/asdf-vm/asdf) to install Erlang via the 
 
 3. Build the GRiSP toolchain.
 
-   _**NOTE**: On macOS 10.13, it is not possible to build GDB as part of the toolchain. Edit the `rtems-source-builder/rtems/config/4.12/rtems-default.bset` file and comment out the line containing GDB to disable building it. See https://github.com/grisp/grisp-software/issues/17_
-
    Enter the `grisp-software` directory and start the build script:   
 
    ```
@@ -98,7 +96,7 @@ We will use [`asdf`](https://github.com/asdf-vm/asdf) to install Erlang via the 
    $ ./build/build.sh
    ```
 
-   ☕️ Time to brew yourself a hot beverage! This build will take a long time on most machines, so have patience.
+   ☕️ Time to brew yourself a hot beverage! This build will take a long time on most machines (1-2+ hours), so have patience.
 
 Once the toolchain is built, you can leave it in that folder. We will see later how we use it when creating a GRiSP project.
 
