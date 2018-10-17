@@ -30,10 +30,10 @@ We will use Homebrew as package manager for macOS, to simplify installation of c
 
 We will use [`asdf`](https://github.com/asdf-vm/asdf) to install Erlang via the [`asdf-erlang`](https://github.com/asdf-vm/asdf-erlang) plugin.
 
-1. Install `kerl` and `asdf`:
+1. Install `asdf`:
 
    ```
-   $ brew install kerl asdf
+   $ brew install asdf
    ```
 
 2. Configure `asdf` for your shell. We assume Bash and Homebrew here ([instructions for other shells](https://github.com/asdf-vm/asdf#setup)):
@@ -56,21 +56,21 @@ We will use [`asdf`](https://github.com/asdf-vm/asdf) to install Erlang via the 
    $ brew install wxmac
    ```
 
-4. Install Erlang 20.2:
+4. Install Erlang 21.0 (or the latest minor version by checking `asdf list-all erlang`):
 
    ```
-   $ asdf install erlang 20.2
+   $ asdf install erlang 21.0
    ```
 
    You can safely ignore the Java popups. Installing Java is only needed to get the Java bindings for Erlang which we will not need.
 
-5. Activate Erlang 20.2 for global use:
+5. Activate Erlang 21.0 for global use:
 
    ```
-   $ asdf global erlang 20.2
+   $ asdf global erlang 21.0
    ```
 
-   If you just want Erlang 20.2 for your GRiSP projects only, you need to activate it locally in each project folder: `asdf local erlang 20.2`.
+   If you just want Erlang 21.0 for your GRiSP projects only, you need to activate it locally in each project folder: `asdf local erlang 21.0`.
 
 # Toolchain
 
