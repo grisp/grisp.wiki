@@ -2,7 +2,7 @@ Before proceeding with this guide, make sure you have set up your development en
 
 # Creating a New Project
 
-1. First, we create a new project using the GRiSP application template in the directory created in the previous tutorials. We will use the name `robot` for the project in this tutorial. The destination path `/tmp/sd_card` should be replaced with where your SD-card is mounted in your operating system. For a FAT32 formatted SD-card with the name `GRISP` the locations will most likely be:
+1. First, we create a new project using the GRiSP application template. We will use the name `robot` for the project in this tutorial. The destination path `/tmp/sd_card` should be replaced with where your SD-card is mounted in your operating system. For a FAT32 formatted SD-card with the name `GRISP` the locations will most likely be:
 
    * `/Volumes/GRISP` on macOS
    * `/media/GRISP` on Linux is common, but it can vary. Check the details for your distribution.
