@@ -1,8 +1,36 @@
-To build a VM from source you need the following pre-requisites:
+# Toolchain
 
-1. An installation of the [GRiSP toolchain](https://github.com/grisp/grisp-software).
+To build a VM from source you need an installation of the [GRiSP toolchain](https://github.com/grisp/grisp-software).
 
-## Steps
+## macOS
+
+1. Install the toolchain dependencies:
+
+   ```
+   $ brew install xz
+   ```
+
+2. Clone the GRiSP toolchain:
+
+   ```
+   $ git clone https://github.com/grisp/grisp-software.git
+   $ cd grisp-software
+   ```
+
+3. Build the GRiSP toolchain.
+
+   Enter the `grisp-software` directory and start the build script:   
+
+   ```
+   $ cd grisp-software
+   $ ./build/build.sh
+   ```
+
+   ☕️ Time to brew yourself a hot beverage! This build will take a long time on most machines (1-2+ hours), so have patience.
+
+Once the toolchain is built, you can leave it in that folder. We will see later how we use it when creating a GRiSP project.
+
+# Steps
 
 1. To tell the Rebar 3 GRiSP plug-in that we want to build from source, we need to add a `build` key to the GRiSP section. We also need to configure which directory our toolchain exists in. Add the path to the toolchain installation in `rebar.config` under `grisp` → `build` → `toolchain` → `directory`:
 
