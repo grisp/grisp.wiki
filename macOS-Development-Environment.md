@@ -72,34 +72,6 @@ We will use [`asdf`](https://github.com/asdf-vm/asdf) to install Erlang via the 
 
    If you just want Erlang 21.0 for your GRiSP projects only, you need to activate it locally in each project folder: `asdf local erlang 21.0`.
 
-# Toolchain
-
-1. Install the toolchain dependencies:
-
-   ```
-   $ brew install xz
-   ```
-
-2. Clone the GRiSP toolchain:
-
-   ```
-   $ git clone https://github.com/grisp/grisp-software.git
-   $ cd grisp-software
-   ```
-
-3. Build the GRiSP toolchain.
-
-   Enter the `grisp-software` directory and start the build script:   
-
-   ```
-   $ cd grisp-software
-   $ ./build/build.sh
-   ```
-
-   ☕️ Time to brew yourself a hot beverage! This build will take a long time on most machines (1-2+ hours), so have patience.
-
-Once the toolchain is built, you can leave it in that folder. We will see later how we use it when creating a GRiSP project.
-
 # Rebar 3 and GRiSP Rebar Plugin
 
 To make it easier to create GRiSP projects, we will install the Rebar 3 plugin globally. This allows us to use the project templates bundled with the plugin.
