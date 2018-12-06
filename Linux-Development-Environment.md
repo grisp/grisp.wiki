@@ -42,20 +42,20 @@ We will compile Erlang our own, to make sure everything is included and on the r
    $ source ~/.bashrc
    ```
 
-3. Install Erlang 20.2:
+3. Install Erlang 21.0:
 
    ```
    $ asdf plugin-add erlang
-   $ asdf install erlang 20.2
+   $ asdf install erlang 21.0
    ```
 
-4. Activate Erlang 20.2 for global use:
+4. Activate Erlang 21.0 for global use:
 
    ```
-   $ asdf global erlang 20.2
+   $ asdf global erlang 21.0
    ```
 
-   If you just want Erlang 20.2 for your GRiSP projects only, you need to activate it locally in each project folder: `asdf local erlang 20.2`.
+   If you just want Erlang 21.0 for your GRiSP projects only, you need to activate it locally in each project folder: `asdf local erlang 21.0`.
 
 # Rebar 3 and GRiSP Rebar Plugin
 
@@ -69,7 +69,7 @@ To make it easier to create GRiSP projects, we will install the Rebar 3 plugin g
    $ chmod +x ~/bin/rebar3
    ```
 
-   Or you can also [build it yourself](https://github.com/erlang/rebar3). But make sure you build it with an older or equal version of Erlang that you use for your GRiSP projects (currently 20.2), otherwise Rebar will not work since the byte code will be newer than what that Erlang version supports.
+   Or you can also [build it yourself](https://github.com/erlang/rebar3). But make sure you build it with an older or equal version of Erlang that you use for your GRiSP projects (currently 21.0), otherwise Rebar will not work since the byte code will be newer than what that Erlang version supports.
 
 2. Create the global Rebar 3 configuration file and enable the Hex package management and GRiSP plugins:
 
