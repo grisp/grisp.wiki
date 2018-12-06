@@ -2,7 +2,7 @@
 
 To build a VM from source you need an installation of the [GRiSP toolchain](https://github.com/grisp/grisp-software).
 
-## macOS
+## macOS Preparations
 
 1. Install the toolchain dependencies:
 
@@ -10,23 +10,27 @@ To build a VM from source you need an installation of the [GRiSP toolchain](http
    $ brew install xz
    ```
 
-2. Clone the GRiSP toolchain:
+## Linux Preparations
+
+No preparations needed.
+
+## Building the Toolchain
+
+1. Clone the GRiSP toolchain:
 
    ```
    $ git clone https://github.com/grisp/grisp-software.git
    $ cd grisp-software
    ```
 
-3. Build the GRiSP toolchain.
-
-   Enter the `grisp-software` directory and start the build script:   
+2. Enter the `grisp-software` directory and start the build script:
 
    ```
    $ cd grisp-software
    $ ./build/build.sh
    ```
 
-   ☕️ Time to brew yourself a hot beverage! This build will take a long time on most machines (1-2+ hours), so have patience.
+☕️ Time to brew yourself a hot beverage! This build will take a long time on most machines, so have patience.
 
 Once the toolchain is built, you can leave it in that folder. We will see later how we use it when creating a GRiSP project.
 
@@ -55,7 +59,7 @@ Once the toolchain is built, you can leave it in that folder. We will see later 
    ```
    $ rebar3 grisp build
    ===> Verifying dependencies...
-   ===> Checking out Erlang/OTP 20.2
+   ===> Checking out Erlang/OTP 21.0
    * Cloning...  (this may take a while)
    ===> Preparing GRiSP code
    * Copying C code...
