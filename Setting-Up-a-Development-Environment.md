@@ -11,8 +11,6 @@ For more detailed guides, see the following pages:
 * [[macOS Development Environment]]
 * [[Linux Development Environment]]
 
-For the requirements for building the VM from source, see [[Building the VM from source]].
-
 # Next Step
 
 Continue with the guide [[Creating Your First GRiSP Application]].
