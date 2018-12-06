@@ -65,25 +65,6 @@ We will compile Erlang our own, to make sure everything is included and on the r
 
    If you just want Erlang 20.2 for your GRiSP projects only, you need to activate it locally in each project folder: `asdf local erlang 20.2`.
 
-# Toolchain
-
-1. Clone the GRiSP toolchain:
-
-   ```
-   $ git clone https://github.com/grisp/grisp-software.git
-   $ cd grisp-software
-   ```
-
-2. Build the GRiSP toolchain.
-
-   ```
-   $ ./build/build.sh
-   ```
-
-   ☕️ Time to brew yourself a hot beverage! This build will take a long time on most machines, so have patience.
-
-Once the toolchain is built, you can leave it in that folder. We will see later how we use it when creating a GRiSP project.
-
 # Rebar 3 and GRiSP Rebar Plugin
 
 To make it easier to create GRiSP projects, we will install the Rebar 3 plugin globally. This allows us to use the project templates bundled with the plugin.
