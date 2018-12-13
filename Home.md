@@ -14,6 +14,10 @@ Welcome to the GRiSP wiki!
 * [[Connecting over Serial]]
 * [[Connecting over WiFI]]
 
+### Peripherals
+
+* [[PmodNAV Tutorial]]  
+
 ## Advanced Tutorials
 * [[Updating Boot Loader]]
 * [[Build Boot Loader]]
