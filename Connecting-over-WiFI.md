@@ -69,6 +69,25 @@ Create a new file at `grisp/grisp_base/files/erl_inetrc` with the contents:
 
 where `{X,X,X,X}` is replaced with the IP-number of your development host that you want to connect from (e.g. `{192,168,1,103}`) and `"Host"` is replaced with the hostname of that machine (e.g. `"MyLaptop"`).
 
+### Finding out the IP address of the GRiSP board when using DHCP
+
+One way is to look into the DHCP server and figure out which new devices has shown up.  How this is done depends on the DHCP server used.  One surefire way is to connect via serial to the board and find out the IP address via the shell:
+
+```
+(myapp@grisp123)1> inet:getifaddrs().
+{ok,[{"lo0",
+      [{flags,[up,loopback,running,multicast]},
+       {addr,{127,0,0,1}},
+       {netmask,{255,255,255,0}}]},
+     {"wlan0",
+      [{flags,[up,broadcast,running,multicast]},
+       {addr,{192,168,1,234}},
+       {netmask,{255,255,255,0}},
+       {broadaddr,{192,168,1,255}}]}]}
+```
+
+Here we can see that the IP address of this particular GRiSP board is `192.168.1.234`
+
 ## GRiSP INI
 
 We also need to override the default `grisp.ini` file to start Erlang correctly with the right parameters. Create the file `grisp/grisp_base/files/grisp.ini.mustache` with the following contents:
