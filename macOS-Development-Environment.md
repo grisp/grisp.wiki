@@ -56,21 +56,21 @@ We will use [`asdf`](https://github.com/asdf-vm/asdf) to install Erlang via the 
    $ brew install wxmac
    ```
 
-4. Install Erlang 21.0 (or the latest minor version by checking `asdf list-all erlang`):
+4. Install Erlang 22.0 (or the latest minor version by checking `asdf list-all erlang`):
 
    ```
-   $ asdf install erlang 21.0
+   $ asdf install erlang 22.0
    ```
 
    You can safely ignore the Java popups. Installing Java is only needed to get the Java bindings for Erlang which we will not need.
 
-5. Activate Erlang 21.0 for global use:
+5. Activate Erlang 22.0 for global use:
 
    ```
-   $ asdf global erlang 21.0
+   $ asdf global erlang 22.0
    ```
 
-   If you just want Erlang 21.0 for your GRiSP projects only, you need to activate it locally in each project folder: `asdf local erlang 21.0`.
+   If you just want Erlang 22.0 for your GRiSP projects only, you need to activate it locally in each project folder: `asdf local erlang 22.0`.
 
 # Rebar 3 and GRiSP Rebar Plugin
 
