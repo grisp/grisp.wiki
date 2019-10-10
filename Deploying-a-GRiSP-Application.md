@@ -58,3 +58,7 @@ In `rebar.config` under the GRiSP deploy section, change it to look like the fol
 This will clear the SD-card as preparation and unmount after the deployment is finished.
 
 ***NOTE:*** Make sure the destination path and unmounting method is correct for your operating system, see [Creating Your First GRiSP Application - Creating a New Project](https://github.com/grisp/grisp/wiki/Creating-Your-First-GRiSP-Application#creating-a-new-project).
+
+# Next Step
+
+Continue with the guide [[Connecting over Serial]].
