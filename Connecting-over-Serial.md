@@ -40,3 +40,7 @@ There is still a bug which prevents typed text from appearing in the Erlang shel
 
 Also [Serial.app](https://www.decisivetactics.com/products/serial/) has a `Echo typed characters` option in its Terminal Settings (Terminal -> Settings... -> Terminal Settings) which helps a lot unless the bug is fixed.
 We are moving towards the termios driver from FreeBSD instead of the RTEMS built in one which will have no such issue.
+
+# Next Step
+
+Continue with the guide [[Connecting over WiFI]].
