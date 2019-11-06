@@ -129,6 +129,15 @@ network={
 
 `ssid` should contain the exact case sensitive name of the network you want to join and `psk` is the password. This configuration examples assumes a wireless network with WPA Personal security.
 
+In the event that the network is **not** secured, you can connect to it by adapting the contents of `grisp/grisp_base/files/wpa_supplicant.conf`. Simply remove the `psk` key and set the value of `key_mgmt` to `NONE` as seen below.
+
+```
+network={
+  ssid="mynetwork"
+  key_mgmt=NONE
+}
+```
+
 # Deploy
 
 Deploy your release as usual:
