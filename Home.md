@@ -26,3 +26,7 @@ Welcome to the GRiSP wiki!
 ## FAQ
 
 * [[Frequently Asked Questions]]
+
+### Technical Information
+
+* [[Physical-to-atom-pin-mappings]]  
