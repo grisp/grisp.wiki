@@ -29,4 +29,4 @@ Welcome to the GRiSP wiki!
 
 ### Technical Information
 
-* [[Physical-to-atom-pin-mappings]]  
+* [[Physical to atom pin mappings]]  
