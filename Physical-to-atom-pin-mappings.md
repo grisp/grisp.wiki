@@ -15,7 +15,9 @@ This numbering applies for each connector of a certain type on a board.
 
 Now we go on to the board specific details.
 
-### GRISP 1 - connector names
+# Connector Names
+
+## GRISP 1 - connector names
 
 Several of the above mentiond 1x6 connectors can be found on the first generation board as well as one 2x6. The names of these are as follows:
 
@@ -31,11 +33,13 @@ See the image below for the location of each of these on the actual grisp board.
 
 [[images/board-layout.png]]
 
-### GRISP 1 - pin names
+# Pin Names
+
+## GRISP 1 - pin names
 
 In order to refer to physical pins in erlang code, mostly for GPIO purposes, some pins have been given names. The names in question can be seen below:
 
-#### SPI1
+### SPI1
 | Pin | Name 1 |
 |-------|-----|
 | 1  | ss1 |
@@ -51,7 +55,7 @@ In order to refer to physical pins in erlang code, mostly for GPIO purposes, som
 | 11 | |
 | 12 | |
 
-#### SPI2
+### SPI2
 | Pin | Name 1 |
 |-------|-----|
 | 1  | ss2 |
@@ -61,7 +65,7 @@ In order to refer to physical pins in erlang code, mostly for GPIO purposes, som
 | 5  |  |
 | 6  |  |
 
-#### UART
+### UART
 | Pin | Name 1 |
 |-------|-----|
 | 1  | ss2 |
@@ -71,7 +75,7 @@ In order to refer to physical pins in erlang code, mostly for GPIO purposes, som
 | 5  |  |
 | 6  |  |
 
-#### GPIO1
+### GPIO1
 | Pin | Name 1 |
 |-------|-----|
 | 1  | gpio1_1 |
@@ -81,7 +85,7 @@ In order to refer to physical pins in erlang code, mostly for GPIO purposes, som
 | 5  |  |
 | 6  |  |
 
-#### GPIO2
+### GPIO2
 | Pin | Name 1 |
 |-------|-----|
 | 1  | gpio2_1 |
