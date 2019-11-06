@@ -68,10 +68,10 @@ In order to refer to physical pins in erlang code, mostly for GPIO purposes, som
 ### UART
 | Pin | Name 1 |
 |-------|-----|
-| 1  | ss2 |
-| 2  |  |
-| 3  |  |
-| 4  |  |
+| 1  | uart_1_cts |
+| 2  | uart_2_txd |
+| 3  | uart_3_rxd |
+| 4  | uart_3_rxd |
 | 5  |  |
 | 6  |  |
 
