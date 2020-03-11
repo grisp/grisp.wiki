@@ -3,6 +3,7 @@ Welcome to the GRiSP wiki!
 # Development
 
 * [[Project Roadmap]]
+* [[CI CD System]]
 
 # Help
 
