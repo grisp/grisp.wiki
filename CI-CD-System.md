@@ -31,4 +31,4 @@ What happens after a change to grisp_tools?
 Help! Some of the checks on my commit are failing
 --------------------------------------------------
 
-A **build failure** does not necessarily mean that your commit is bad. Consider for example a new commit on rebar3_grisp wich uses a exported function that is only present in grisp_tools master, but not yet in the published hex version. The expected result will be that rebar3_grisp_pr-grisp-*-tools-hex-build-*-otp-* will fail.
+A **build failure** does not necessarily mean that your commit is bad. Consider for example a new commit on rebar3_grisp wich uses a exported function that is only present in grisp_tools master, but not yet in the published hex version. The expected result will be that *rebar3_grisp_pr-grisp-*-tools-hex-build-*-otp-** will fail.
