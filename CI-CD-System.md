@@ -4,6 +4,7 @@ GRiSP CI User Documentation
 The GRiSP CI/CD system can be found at https://public.ci.stritzinger.com/ . The guest user has read pivileges on everything.
 The system will send back notifications to PRs and indicate success and failure.
 
+
 What happens after a change to grisp-sofware?
 ---------------------------------------------
 
@@ -26,3 +27,8 @@ What happens after a change to grisp_tools?
 ----------------------------------------------
 
 * *tools-REASON-grisp-VERSION-rebar-VERSION-build-BUILD-otp-OTPVERSION* are triggered. A Grisp app is built with all combinations of versions, using a prebuilt or a freshly compiled OTP.
+
+Help! Some of the checks on my commit are failing
+--------------------------------------------------
+
+A **build failure** does not necessarily mean that your commit is bad. Consider for example a new commit on rebar3_grisp wich uses a exported function that is only present in grisp_tools master, but not yet in the published hex version. The expected result will be that rebar3_grisp_pr-grisp-*-tools-hex-build-*-otp-* will fail.
