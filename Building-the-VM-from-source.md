@@ -45,14 +45,14 @@ Once the toolchain is built, you can leave it in that folder. We will see later 
        % ...
        {build, [
            {toolchain, [
-               {directory, "/PATH/TO/GRiSP/grisp-software/rtems-install/rtems/5"}
+               {directory, "/PATH/TO/GRiSP/TOOLCHAIN"}
            ]}
        ]}.
 
    % ...
    ```
 
-   The path `"/PATH/TO/GRiSP/grisp-software/rtems-install/rtems/5"` needs to point to where you have your toolchain installed with the sub path `/rtems-install/rtems/5` added on. Because of how the toolchain works currently, the path has to be a full path (e.g. starting with `/Users/you/GRiSP` on macOS or `/home/you/GRiSP` on Linux).
+   The path `"/PATH/TO/GRiSP/TOOLCHAIN"` needs to point to the root folder where you have your toolchain installed. Because of how the toolchain works currently, the path has to be a full path (e.g. starting with `/Users/you/GRiSP` on macOS or `/home/you/GRiSP` on Linux).
 
 2. The next step is to build Erlang for the GRiSP board itself:
 
