@@ -1,15 +1,6 @@
 Welcome to the GRiSP wiki!
 
-# Development
-
-* [[Project Roadmap]]
-* [[CI CD System]]
-
-# Help
-
-## Documentation
-
-* [[NIF support]]
+# Guides
 
 ## Tutorials
 
@@ -23,7 +14,7 @@ Welcome to the GRiSP wiki!
 
 * [[PmodNAV Tutorial]]  
 
-## Advanced Tutorials
+### Advanced Tutorials
 * [[Updating Boot Loader]]
 * [[Build Boot Loader]]
 * [[Building the VM from Source]]
@@ -32,6 +23,15 @@ Welcome to the GRiSP wiki!
 
 * [[Frequently Asked Questions]]
 
-### Technical Information
+## Technical Information
 
 * [[Physical to atom pin mappings]]  
+
+# Documentation
+
+* [[NIF support]]
+
+# Development
+
+* [[Project Roadmap]]
+* [[CI CD System]]
