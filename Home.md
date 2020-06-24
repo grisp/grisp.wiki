@@ -29,7 +29,7 @@ Welcome to the GRiSP wiki!
 
 # Documentation
 
-* [[NIF support]]
+* [[NIF Support]]
 
 # Development
 
