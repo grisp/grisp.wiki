@@ -7,6 +7,10 @@ Welcome to the GRiSP wiki!
 
 # Help
 
+## Documentation
+
+* [[NIF support]]
+
 ## Tutorials
 
 * [[Setting Up a Development Environment]]
