@@ -42,7 +42,7 @@ There are some special requirements for statically linked NIFs in GRiSP. They mu
 
 # Example
 
-**`test.erl`**
+**`src/test.erl`**
 
 ```erl
 -module(test).
@@ -60,7 +60,7 @@ hello() ->
 
 ```
 
-**`test_nif.c`**
+**`grisp/grisp2/nifs/test_nif.c`**
 
 ```c
 #define STATIC_ERLANG_NIF 1
