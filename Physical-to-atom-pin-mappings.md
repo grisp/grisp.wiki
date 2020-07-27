@@ -71,7 +71,7 @@ In order to refer to physical pins in erlang code, mostly for GPIO purposes, som
 | 1  | uart_1_cts |
 | 2  | uart_2_txd |
 | 3  | uart_3_rxd |
-| 4  | uart_3_rxd |
+| 4  | uart_4_rts |
 | 5  |  |
 | 6  |  |
 
