@@ -2,6 +2,23 @@
 
 Deploying your application to an SD-card is performed by the Rebar 3 GRiSP plugin. It will download a pre-built Erlang VM for GRiSP and create a normal Erlang release produced by Rebar which uses this VM.
 
+The application and its release will get deployed to the directory configured in `grisp` → `deploy` → `destination`:
+
+```
+{grisp, [
+    ...
+    {deploy, [
+        {destination, "/tmp/GRISP"}
+    ]}
+]}.
+```
+
+| :information_source: _**Tip**_ |
+|:-------------------------------|
+| Use a local temporary directory to deploy to while testing, and when it works switch to the SD card path. |
+
+## Steps
+
 1. Make sure the destination folder or SD-card is empty:
 
    ```
