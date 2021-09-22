@@ -12,7 +12,7 @@ There are some special requirements for statically linked NIFs in GRiSP. They mu
 
 1. Have a main C file named `NAMEOFDRIVER_nif.c`.
 
-   This file must reside at `grisp/<platform>/nifs/NAMEOFDRIVER_nif.c`.
+   This file must reside at `grisp/<platform>/<version>/build/nifs/NAMEOFDRIVER_nif.c`.
 
 2. Have the C macro `STATIC_ERLANG_NIF` defined to `1` at the top of `NAMEOFDRIVER_nif.c`.
 
@@ -55,7 +55,9 @@ There are some special requirements for statically linked NIFs in GRiSP. They mu
 on_load() ->
     ok  = erlang:load_nif(atom_to_list(?MODULE), 0).
 
-hello() ->
+hello() -> hello_nif().
+
+hello_nif() ->
     erlang:nif_error("NIF library not loaded").
 
 ```
@@ -67,14 +69,14 @@ hello() ->
 
 #include <erl_nif.h>
 
-static ERL_NIF_TERM hello(ErlNifEnv* env, int argc, const ERL_NIF_TERM argv[])
+static ERL_NIF_TERM hello_nif(ErlNifEnv* env, int argc, const ERL_NIF_TERM argv[])
 {
     return enif_make_string(env, "Hello world!", ERL_NIF_LATIN1);
 }
 
 static ErlNifFunc nif_funcs[] =
 {
-    {"hello", 0, hello}
+    {"hello_nif", 0, hello_nif}
 };
 
 ERL_NIF_INIT(test, nif_funcs, NULL, NULL, NULL, NULL)
