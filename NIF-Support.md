@@ -24,6 +24,10 @@ There are some special requirements for statically linked NIFs in GRiSP. They mu
    ...
    ```
 
+   | :warning: _**Warning!**_ |
+   |:-------------------------------|
+   | The `STATIC_ERLANG_NIF` macro _must_ be defined before the include of `erl_nif.h`. Otherwise the driver will not become a proper static NIF. |
+
 3. Set the name of the driver and module in the call to `ERL_NIF_INIT` to `NAMEOFDRIVER`.
 
    If the name of the driver, the Erlang module and the argument to `ERL_NIF_INIT` is not the same, some variation of the following error will occur:
