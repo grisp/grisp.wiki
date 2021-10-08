@@ -18,6 +18,7 @@ Welcome to the GRiSP wiki!
 * [[Updating Boot Loader]]
 * [[Build Boot Loader]]
 * [[Building the VM from Source]]
+* [[Debugging with OpenOCD]]
 
 ## FAQ
 
