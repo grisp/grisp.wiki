@@ -8,7 +8,7 @@ Welcome to the GRiSP wiki!
 * [[Creating Your First GRiSP Application]]
 * [[Deploying a GRiSP Application]]
 * [[Connecting over Serial]]
-* [[Connecting over WiFI]]
+* [[Connecting over WiFI and Ethernet]]
 
 ### Peripherals
 
