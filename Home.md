@@ -24,12 +24,6 @@ Welcome to the GRiSP wiki!
 
 * [[Frequently Asked Questions]]
 
-## Technical Information
-
-### GRiSP 1
-
-* [[GRiSP 1 Physical to Atom Pin Mappings]]  
-
 # Documentation
 
 * [[NIF Support]]
