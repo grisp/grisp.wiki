@@ -1,3 +1,6 @@
+| :warning: | This page has been deprecated in favor of the [`grisp_gpio` documentation](https://hexdocs.pm/grisp/grisp_gpio.html) |
+| - | - |
+
 For more information about pmod connectors see the following specification:
 
 https://reference.digilentinc.com/_media/reference/pmod/pmod-interface-specification-1_2_0.pdf
