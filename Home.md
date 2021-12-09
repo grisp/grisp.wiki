@@ -26,7 +26,7 @@ Welcome to the GRiSP wiki!
 
 ## Technical Information
 
-* [[Physical to atom pin mappings]]  
+* [[GRiSP 1 Physical to Atom Pin Mappings]]  
 
 # Documentation
 
