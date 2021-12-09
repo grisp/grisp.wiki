@@ -1,4 +1,6 @@
-NIF support for GRiSP is based on statically linked NIFs. They are an internal form of NIFs used in the BEAM and OTP for the `crypto` and `socket` module among other internal modules.
+(_This guide assumes some familiarity with Erlang NIFs._)
+
+Natively Implemented Function (NIF) support for GRiSP is based on statically linked NIFs. They are an internal form of NIFs used in the BEAM and OTP for the `crypto` and `socket` module among other internal modules.
 
 # Requirements
 
@@ -10,9 +12,11 @@ GRiSP supports NIFs in the form of statically linked NIFs only. This is because 
 
 There are some special requirements for statically linked NIFs in GRiSP. They must:
 
-1. Have a main C file named `NAMEOFDRIVER_nif.c`.
-
-   This file must reside at `grisp/<platform>/<version>/build/nifs/NAMEOFDRIVER_nif.c`.
+1. Have a main C file named `NAMEOFDRIVER_nif.c`. This file must reside in your application top level folder, under the following path:
+   ```
+   grisp/<platform>/<version>/build/nifs/NAMEOFDRIVER_nif.c
+   ```
+   Replace `<platform>` and `<version>` with the target GRiSP platform and OTP version. E.g. `grisp2` and `23`. The GRiSP platform can be one of `grisp2`, `grisp_base` or `common` (which is used for all platforms). OTP version can be a fully specified version number (e.g. `23.3.4.9`), a prefix (e.g. `23.3` or `23`) or `default` (matching any version).
 
 2. Have the C macro `STATIC_ERLANG_NIF` defined to `1` at the top of `NAMEOFDRIVER_nif.c`.
 
