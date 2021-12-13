@@ -64,7 +64,7 @@ Create a new file at `grisp/default/common/deploy/files/erl_inetrc` with the con
 {cache_size, 0}.
 
 % Specify lookup method
-{lookup, [file, native]}.
+{lookup, [file, dns]}.
 ```
 
 where `{X,X,X,X}` is replaced with the IP-number of your development host that you want to connect from (e.g. `{192,168,1,103}`) and `"Host"` is replaced with the hostname of that machine (e.g. `"MyLaptop"`).
