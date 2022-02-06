@@ -24,6 +24,13 @@ Before proceeding with this guide, make sure you have set up your development en
 
 This is all that is needed to start development and later deploy the application to the GRiSP board itself.
 
+**Attention**: currently we are missing a prebuilt version of the latest 23 sub-version.  In the rebar.config when a major version is specified that means it tries to use the latest one.  Until we fixed this please at this point edit your rebar.conf file to use 23.3.4.9
+
+    {grisp, [
+    {otp, [
+        {version, "23.3.4.9"}
+    ...
+
 # Adding Code
 
 Let us create an application that uses the color LEDs already present on the board.
