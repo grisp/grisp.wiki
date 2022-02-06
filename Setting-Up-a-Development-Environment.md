@@ -2,7 +2,7 @@ To develop GRiSP applications, you need the following:
 
 1. A working Erlang installation.
 
-   GRiSP works with Erlang 22.0, so we recommend installing that. You can use your OS packages manager, or better yet a version manager such as [asdf](https://github.com/asdf-vm/asdf) or [kerl](https://github.com/kerl/kerl).
+   GRiSP currently works with Erlang 23, so we recommend installing that in a current minor version. You can use your OS packages manager, or better yet a version manager such as [asdf](https://github.com/asdf-vm/asdf) or [kerl](https://github.com/kerl/kerl).
 
 2. [Rebar 3](https://www.rebar3.org) installed.
 
