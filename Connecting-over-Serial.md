@@ -30,6 +30,8 @@ Where `<device>` is the full path to the device discovered above and `115200` is
 
 While `screen` is quite handy because it literally runs everywhere a nice commercial alternative on Mac OSX is [Serial.app](https://www.decisivetactics.com/products/serial/)
 
+To exit from the screen serial connection, press <kbd>Ctrl</kbd>+<kbd>a</kbd>,<kbd>d</kbd>. _Do not press <kbd>Ctrl</kbd>+<kbd>d</kbd> as that will shut down the Erlang VM running on GRiSP.
+
 ## Linux
 
 Some distributions require you to run `screen` with `sudo`. Some distributions require users to be in the `dialaut` system group.
