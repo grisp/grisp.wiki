@@ -62,3 +62,7 @@ ok
 (shell@grisp-001001)3> grisp_gpio:get(JMP1). 
 1
 ```
+
+# Next Steps
+
+The suggested next step is to do the tutorials here on the wiki. Start by learning how to [[set up a development environment|Setting Up a Development Environment]]. An index of all our tutorials and guides can be found on the [[front page of the wiki|Home]].
