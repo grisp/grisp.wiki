@@ -1,5 +1,5 @@
 *Welcome to the GRiSP wiki!*
-<img alt="GRiSP Erlang Runtime" src="https://github.com/grisp/grisp/blob/master/doc/images/GRiSP_Logotype_positiv.svg" width="30%" align="right">
+<img alt="GRiSP Erlang Runtime" src="https://github.com/grisp/grisp/blob/master/doc/images/GRiSP_Logotype_positiv.svg" width="15%" align="right">
 
 # Guides
 
