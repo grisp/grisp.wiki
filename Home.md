@@ -2,6 +2,8 @@ Welcome to the GRiSP wiki!
 
 # Guides
 
+* ✨*New!* [[GRiSP 2 Hardware Quickstart]]
+
 ## Tutorials
 
 * [[Setting Up a Development Environment]]
