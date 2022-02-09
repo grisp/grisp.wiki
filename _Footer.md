@@ -1,1 +1,1 @@
-https://www.grisp.org | [@grisporg](https://twitter.com/grisporg)
+[Homepage](https://www.grisp.org) | [Shop](https://www.grisp.org/shop/) | [Forums](https://erlangforums.com/c/erlang-platforms/grisp-forum/67) | [Twitter](https://twitter.com/grisporg)
