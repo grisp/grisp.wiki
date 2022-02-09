@@ -1,5 +1,7 @@
 _(This guide assumes a Unix-like environment like Linux or macOS, WSL on Windows might work too if it has sufficient USB access)._
 
+![Close-up of GRiSP 2 board](https://www.grisp.org//images/GRiSP2.jpg)
+
 # Boot Loader and Software
 
 GRiSP 2 ships with a boot loader (Barebox) and an Erlang demo application on the built-in eMMC storage. If you connect an SD card, the default boot loader will try to boot from that instead (if there is anything bootable on it), otherwise it will boot from eMMC.
