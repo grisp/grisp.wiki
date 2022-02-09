@@ -49,6 +49,8 @@ Eshell V11.2.2.9  (abort with ^G)
 
 ## Things to Try
 
+### Hardware API
+
 Once you have a working Erlang prompt, you can try some commands:
 
 ```erl
@@ -62,6 +64,65 @@ ok
 (shell@grisp-001001)3> grisp_gpio:get(JMP1). 
 1
 ```
+
+### Distributed Erlang
+
+To try distributed Erlang, you need Ethernet access to a network that has a working DHCP configuration (so that the GRiSP board can receive an IP address). The computer you use for this guide needs to be connected to this network too.
+
+Once the GRiSP board is plugged in to Ethernet you should see the following messages printed (either when plugging the cable in, or at boot if the cable is already plugged in by then):
+
+```
+...
+info: ffec0: link state changed to UP
+...
+err: ffec0: ipv4_addroute: File exists
+err: ffec0: ipv4_addroute: File exists
+...
+```
+
+They might arrive out-of-order or sandwiched in-between the normal Erlang output. The errors come from the FreeBSD network stack and can be safely ignored.
+
+To confirm you have an IP address, use the `inet` module:
+
+```erl
+(shell@grisp-001001)4> inet:getifaddrs().
+{ok,[{"ffec0",
+      [{flags,[up,broadcast,running,multicast]},
+       {addr,{65152,0,0,0,21037,62719,65059,41419}},
+       {netmask,{65535,65535,65535,65535,0,0,0,0}},
+       {addr,{192,168,2,2}}, % This field should exist! It is the IP number of your board
+       {netmask,{255,255,255,0}},
+       {broadaddr,{192,168,2,255}},
+       {hwaddr,"P-#"}]},
+     {"lo0",
+      [{flags,[up,loopback,running,multicast]},
+       {addr,{0,0,0,0,0,0,0,1}},
+       {netmask,{65535,65535,65535,65535,65535,65535,65535,65535}},
+       {addr,{65152,0,0,0,0,0,0,1}},
+       {netmask,{65535,65535,65535,65535,0,0,0,0}},
+       {addr,{127,0,0,1}},
+       {netmask,{255,255,255,0}}]}]}
+```
+
+Once you have your IP number, you need to make your computer aware of it. Add the following line to your `/etc/hosts` file:
+
+```
+192.168.2.2 grisp-XXXXXX
+```
+
+Where `grisp-XXXXXX` should match the hostname from the Erlang prompt shown on your GRiSP board. Next, you can use Erlang to create a remote shell:
+
+```console
+$ erl -sname my_remote_shell -remsh shell@grisp-001001 -setcookie grisp
+Erlang/OTP 23 [erts-11.2.2.8] [source] [64-bit] [smp:8:8] [ds:8:8:10] [async-threads:1] [hipe]
+
+Eshell V11.2.2.9  (abort with ^G)
+(shell@grisp-001001)1>
+(shell@grisp-001001)1> grisp_led:color(2, red).
+ok
+```
+
+This shell gives a much nicer experience than the serial connection. You have the full power of the normal Erlang shell, including tab completion and history!
 
 # Next Steps
 
