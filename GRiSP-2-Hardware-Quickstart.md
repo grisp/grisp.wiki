@@ -110,10 +110,10 @@ Once you have your IP number, you need to make your computer aware of it. Add th
 192.168.2.2 grisp-XXXXXX
 ```
 
-Where `grisp-XXXXXX` should match the hostname from the Erlang prompt shown on your GRiSP board. Next, you can use Erlang to create a remote shell:
+Where `grisp-XXXXXX` should match the hostname from the Erlang prompt shown on your GRiSP board. Next, you can use Erlang to create a remote shell (remember to use the correct host name):
 
 ```console
-$ erl -sname my_remote_shell -remsh shell@grisp-001001 -setcookie grisp
+$ erl -sname my_remote_shell -remsh shell@grisp-XXXXXX -setcookie grisp
 Erlang/OTP 23 [erts-11.2.2.8] [source] [64-bit] [smp:8:8] [ds:8:8:10] [async-threads:1] [hipe]
 
 Eshell V11.2.2.9  (abort with ^G)
