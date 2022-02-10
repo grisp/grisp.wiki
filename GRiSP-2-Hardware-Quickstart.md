@@ -18,7 +18,7 @@ Make sure you don't have an SD card inserted to boot the demo from eMMC. Start b
    1. The second LED flashes red for 5 seconds
    2. The second LED flashes random rainbow colors forever
 
-## Connect
+## Connect over Serial
 
 To connect to the Erlang node running on your board, we recommend you use `picocom`. See [this guide](https://github.com/grisp/grisp/wiki/Connecting-over-Serial#finding-the-usb-tty-device) for how to install and find out which USB device to use.
 
@@ -49,27 +49,11 @@ Eshell V11.2.2.9  (abort with ^G)
 (shell@grisp-001001)1>
 ```
 
-## Things to Try
+## Remote Shell
 
-### Hardware API
+The best way to interact with an Erlang VM running on a GRiSP board is via an Erlang remote shell. Remote shells uses Erlang distribution to connect to another node over the network and present its shell as if it were a local shell.
 
-Once you have a working Erlang prompt, you can try some commands:
-
-```erl
-(shell@grisp001001)1> grisp_led:color(1, yellow). % Set the first LED's color to yellow
-ok
-(shell@grisp-001001)1> JMP1 = grisp_gpio:open(jumper_1, #{mode => input}). 
-#Ref<0.1624234208.2812936193.181624>
-(shell@grisp-001001)2> grisp_gpio:get(JMP1). 
-0
-% Then flip jumper 1 on the board
-(shell@grisp-001001)3> grisp_gpio:get(JMP1). 
-1
-```
-
-### Distributed Erlang
-
-To try distributed Erlang, you need Ethernet access to a network that has a working DHCP configuration (so that the GRiSP board can receive an IP address). The computer you use for this guide needs to be connected to this network too.
+To try distributed Erlang with the GRiSP demo image, you need Ethernet access to a network that has a working DHCP configuration (so that the GRiSP board can receive an IP address). The computer you use for this guide needs to be connected to this network too.
 
 Once the GRiSP board is plugged in to Ethernet you should see the following messages printed (either when plugging the cable in, or at boot if the cable is already plugged in by then):
 
@@ -82,7 +66,7 @@ err: ffec0: ipv4_addroute: File exists
 ...
 ```
 
-They might arrive out-of-order or sandwiched in-between the normal Erlang output. The errors come from the FreeBSD network stack and can be safely ignored.
+They might arrive out-of-order or sandwiched in-between the normal Erlang output (the errors come from the FreeBSD network stack and can be safely ignored).
 
 To confirm you have an IP address, use the `inet` module:
 
@@ -106,13 +90,13 @@ To confirm you have an IP address, use the `inet` module:
        {netmask,{255,255,255,0}}]}]}
 ```
 
-Once you have your IP number, you need to make your computer aware of it. Add the following line to your `/etc/hosts` file:
+The IP number can be seen in the `addr` field of the `ffec0` network device. Once you have your IP number, you need to make your computer aware of it. Add the following line to your `/etc/hosts` file:
 
 ```
-192.168.2.2 grisp-XXXXXX
+192.168.X.Y grisp-XXXXXX
 ```
 
-Where `grisp-XXXXXX` should match the hostname from the Erlang prompt shown on your GRiSP board. Next, you can use Erlang to create a remote shell (remember to use the correct host name):
+Where `192.168.X.Y` is the actual IP number your GRiSP board got assigned. `grisp-XXXXXX` should match the hostname from the Erlang prompt shown on your GRiSP board. Next, you can use Erlang to create a remote shell (remember to use the correct host name). The default Erlang cookie is `grisp`.
 
 ```console
 $ erl -sname my_remote_shell -remsh shell@grisp-XXXXXX -setcookie grisp
@@ -125,6 +109,49 @@ ok
 ```
 
 This shell gives a much nicer experience than the serial connection. You have the full power of the normal Erlang shell, including tab completion and history!
+
+
+## Things to Try
+
+### Hardware API
+
+Once you have a working Erlang prompt, you can try some commands:
+
+```erl
+(shell@grisp001001)1> grisp_led:color(1, yellow). % Set the first LED's color to yellow
+ok
+(shell@grisp-001001)1> JMP1 = grisp_gpio:open(jumper_1, #{mode => input}). 
+#Ref<0.1624234208.2812936193.181624>
+(shell@grisp-001001)2> grisp_gpio:get(JMP1). 
+0
+% Then flip jumper 1 on the board
+(shell@grisp-001001)3> grisp_gpio:get(JMP1). 
+1
+```
+
+### Distributed Erlang
+
+If you have completed the [Remote Shell](#remote-shell) step you could try creating a distributed Erlang network:
+
+```console
+$ erl -sname computer -setcookie grisp
+Erlang/OTP 23 [erts-11.2.2.8] [source] [64-bit] [smp:8:8] [ds:8:8:10] [async-threads:1] [hipe]
+
+Eshell V11.2.2.8  (abort with ^G)
+(computer@myhost)1>
+```
+
+Now you can run some distributed code:
+
+```erl
+(computer@myhost)1> net_adm:ping('shell@grisp-001001').
+pong
+(computer@myhost)2> nodes().
+['shell@grisp-001001']
+(computer@myhost)5> rpc:call('shell@grisp-001001', io, format, [user, "foobar~n", []]).
+ok % This should print the text "foobar" in the serial console of the GRiSP board
+
+```
 
 # Next Steps
 
