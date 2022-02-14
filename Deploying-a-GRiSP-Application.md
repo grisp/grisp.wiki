@@ -27,27 +27,22 @@ The application and its release will get deployed to the directory configured in
 
 2. Run the `deploy` task in the GRiSP plugin:
 
-   ```
-   $ rebar3 grisp deploy -n robot -v 0.1.0
-   ===> Verifying dependencies...
-   ===> [{relname,"robot"},{relvsn,"0.1.0"},{force,false}]
-   * Downloading prebuilt OTP package
-   * Cached file is up to date
-   * Current package up to date
-   ===> Verifying dependencies...
-   ===> Compiling foobar
-   ===> Starting relx build process ...
-   ===> Resolving OTP Applications from directories:
-             foobar/_build/grisp/lib
-             ~/.cache/grisp/packages/otp/build/grisp_otp_build_20.2_130a2bff8b12eef72c7fac699b012e81c33bcb49cc2318706e9f07e0b4a4726
-             foobar/_build/grisp/rel
-   ===> Resolved foobar-0.1.0
-   ===> Including Erts from ~/.cache/grisp/packages/otp/build/grisp_otp_buld_20.2_130a2b8ff8b12eef72c7fac699b012e81c33bcb49cc2318706e9f07e0b4a4726
-   ===> release successfully created!
-   ===> Deploying foobar-0.1.0 to /Volumes/GRISP
-   * Copying files...
-   * Copying release...
-   ```
+```console
+$ rebar3 grisp deploy
+===> Analyzing applications...
+===> Compiling robot
+* Using custom OTP (9851f060)
+===> Assembling release robot-0.1.0...
+===> Release successfully assembled: _build/grisp/rel/robot
+* Running pre_script
+* Copying release...
+* Copying files...
+    [robot] erl_inetrc
+    [robot] grisp.ini
+    [grisp] loader/entries/erlang.conf
+    [robot] wpa_supplicant.conf
+===> Deployment done
+```
 
 3. Unmount the SD-card.
 
