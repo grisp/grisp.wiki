@@ -31,6 +31,10 @@ First, make sure that the USB cable is plugged in correctly and that the board h
 
 Sometimes it is necessary to install FTDI drivers for the chip that is on the board, FT2232D. The drivers can be found [here](http://www.ftdichip.com/Drivers/VCP.htm) ([installation instructions](http://www.ftdichip.com/Support/Documents/InstallGuides.htm)). Note that this is not needed on all operating systems and versions, only some and we have not figured out which yet.
 
+### Which file system should the SD card be formatted with?
+
+You should format your SD cards as FAT32 (_not_ exFAT).
+
 ### Rebar 3 crashes when deploying my project. What should I do?
 
 Currently there is a bug in Rebar 3 version 3.4.7 that prevents the same plugin from being included both locally in the project `rebar.config` and globally in `~/.config/rebar3/rebar.config`. To work around this, either use Rebar 3.4.6 or 3.5.0 or later (a temporary workaround is to remove the plugin in your local project `rebar.config`).
