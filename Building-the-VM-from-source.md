@@ -9,7 +9,7 @@ For now, here are links to the latest pre-compiled toolchain archives:
 * [Linux](https://grisp.s3.amazonaws.com/platforms/grisp2/toolchain/grisp2-rtems-toolchain-Linux-5.11.0-1027-azure-e2c29d3374d9046af01af570f6a85a6aa99546bb.tar.gz)
 * [macOS](https://grisp.s3.amazonaws.com/platforms/grisp2/toolchain/grisp2-rtems-toolchain-macOS-10.15.7-e2c29d3374d9046af01af570f6a85a6aa99546bb.tar.gz)
 
-These can be extracted to any directory and configured as described in the [Steps](#steps) section.
+These can be extracted to any directory and configured as described in the [Use](#use) section.
 
 ## Build From Source
 
@@ -47,7 +47,7 @@ No preparations needed.
 
 Once the toolchain is built, you can leave it in that folder. We will see later how we use it when creating a GRiSP project.
 
-# Steps
+# Use
 
 1. To tell the Rebar 3 GRiSP plug-in that we want to build from source, we need to add a `build` key to the GRiSP section. We also need to configure which directory our toolchain exists in. Add the path to the toolchain installation in `rebar.config` under `grisp` → `build` → `toolchain` → `directory`:
 
