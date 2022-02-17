@@ -1,8 +1,14 @@
 # Toolchain
 
+## Pre-Built
+
+Coming soon...
+
+## Build From Source
+
 To build a VM from source you need an installation of the [GRiSP toolchain](https://github.com/grisp/grisp-software).
 
-## macOS Preparations
+### macOS Preparations
 
 1. Install the toolchain dependencies:
 
@@ -10,11 +16,11 @@ To build a VM from source you need an installation of the [GRiSP toolchain](http
    $ brew install xz
    ```
 
-## Linux Preparations
+### Linux Preparations
 
 No preparations needed.
 
-## Building the Toolchain
+### Building the Toolchain
 
 1. Clone the GRiSP toolchain:
 
