@@ -2,7 +2,14 @@
 
 ## Pre-Built
 
-Coming soon...
+_Coming soon..._
+
+For now, here are links to the latest pre-compiled toolchain archives:
+
+* [Linux](https://grisp.s3.amazonaws.com/platforms/grisp2/toolchain/grisp2-rtems-toolchain-Linux-5.11.0-1027-azure-e2c29d3374d9046af01af570f6a85a6aa99546bb.tar.gz)
+* [macOS](https://grisp.s3.amazonaws.com/platforms/grisp2/toolchain/grisp2-rtems-toolchain-macOS-10.15.7-e2c29d3374d9046af01af570f6a85a6aa99546bb.tar.gz)
+
+These can be extracted to any directory and configured as described in the [Steps](#steps) section.
 
 ## Build From Source
 
