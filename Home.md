@@ -29,7 +29,8 @@
 
 # Documentation
 
-* [Runtime API](https://hexdocs.pm/grisp/) 🔗
+* [Runtime API :link:](https://hexdocs.pm/grisp/)
+  * [GPIO Pinout Documentation :link:](https://hexdocs.pm/grisp/grisp_gpio.html)
 * [[NIF Support]]
 
 # Development
