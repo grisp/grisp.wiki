@@ -19,6 +19,7 @@
 * [[Build Boot Loader]]
 * [[Building the VM from Source]]
 * [[Debugging with OpenOCD]]
+* [[GRiSP2 Circuit Diagrams]]
 
 ## FAQ
 
