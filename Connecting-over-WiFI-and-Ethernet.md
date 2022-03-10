@@ -90,27 +90,28 @@ Here we can see that the IP address of this particular GRiSP board is `192.168.1
 
 ## GRiSP INI
 
-We also need to override the default `grisp.ini` file to start Erlang correctly with the right parameters. Create the file `grisp/default/common/deploy/files/grisp.ini.mustache` with the following contents:
+We also need to override the default `grisp.ini` file to start Erlang correctly with the right parameters. Start by copying the default for your target platform, `grisp_base` or `grisp2`:
 
-```ini
-;For GRiSP 1 compatibility
-[boot]
-image_path = /media/mmcsd-0-0/{{release_name}}/erts-{{erts_vsn}}/bin/beam.bin
+* [`grisp/grisp_base/common/deploy/files/grisp.ini.mustache`](https://github.com/grisp/grisp/blob/master/grisp/grisp_base/common/deploy/files/grisp.ini.mustache)
+* [`grisp/grisp2/common/deploy/files/grisp.ini.mustache`](https://github.com/grisp/grisp/blob/master/grisp/grisp2/common/deploy/files/grisp.ini.mustache)
 
-[erlang]
-args = erl.rtems -C multi_time_warp -- -mode embedded -home . -pa . -root {{release_name}} -boot {{release_name}}/releases/{{release_version}}/start -internal_epmd epmd_sup -kernel inetrc "./erl_inetrc" -sname {{release_name}} -setcookie MyCookie
+Place the file at the same location in your project, e.g. `grisp/grisp2/common/deploy/files/grisp.ini.mustache` for a GRiSP 2 project. Next, we need to modify the file to enable networking and distributed Erlang.
 
-[network]
-ip_self = dhcp
-wlan=enable
-hostname = my_grisp_board
-```
-
-Replace `MyCookie` with a cookie that you want to use, and set a `hostname` under `[network]`.
-
+1. Under the `[erlang]` section, append the `args` with: `-sname {{release_name}} -setcookie MyCookie` where `MyCookie` is the cookie you want to use. This will enable distributed Erlang with a pre-defined password cookie.
+2. Under the `[network]` section, make sure the flag `ip_self` is set to `dhcp` and `wlan` is set to `enable`:
+   ```ini
+   [network]
+   ip_self = dhcp
+   wlan=enable
+   ```
+3. The hostname is automatically generated based on your board's serial number (e.g. `grisp-001001`) but if you want to customize it, you can use the `hostname` flag:
+   ```ini
+   [network]
+   ...
+   hostname = my_grisp_board
+   ```
 With that configuration both GRiSP 1 and 2 boards will try to connect to the first open WiFi network it will find.
-In addition, the Ethernet port of the GRiSP 2 board with be setup using DHCP.
-
+In addition, the Ethernet port of the GRiSP 2 board with be setup using DHCP. For instructions of how to connect to an encrypted Wi-Fi network with a password, see the [Configuring Wi-Fi](#configuring-wi-fi) chapter.
 
 ## Configuring Ethernet (Grisp2 only)
 
@@ -119,7 +120,6 @@ With the previous configuration, Ethernet should already be working, and an ethe
 ```ini
 [network]
 ip_self = dhcp
-hostname = my_grisp_board
 ```
 
 
