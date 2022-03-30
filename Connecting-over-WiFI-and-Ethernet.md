@@ -97,7 +97,7 @@ We also need to override the default `grisp.ini` file to start Erlang correctly 
 
 Place the file at the same location in your project, e.g. `grisp/grisp2/common/deploy/files/grisp.ini.mustache` for a GRiSP 2 project. Next, we need to modify the file to enable networking and distributed Erlang.
 
-1. Under the `[erlang]` section, append the `args` with: `-sname {{release_name}} -setcookie MyCookie` where `MyCookie` is the cookie you want to use. This will enable distributed Erlang with a pre-defined password cookie.
+1. Under the `[erlang]` section, append the `args` with: `-internal_epmd epmd_sup -kernel inetrc "./erl_inetrc" -sname {{release_name}} -setcookie MyCookie` where `MyCookie` is the cookie you want to use. This will enable distributed Erlang with a pre-defined password cookie.
 2. Under the `[network]` section, make sure the flag `ip_self` is set to `dhcp` and `wlan` is set to `enable`:
    ```ini
    [network]
