@@ -3,6 +3,7 @@
 * [Can I run Elixir applications on GRiSP?](#can-i-run-elixir-applications-on-grisp)
 * [Is it possible to run the GRiSP runtime on my local computer?](#is-it-possible-to-run-the-grisp-runtime-on-my-local-computer)
 * [I cannot find the USB device under `/dev` used to connect over Serial. What should I do?](#i-cannot-find-the-usb-device-under-dev-used-to-connect-over-serial-what-should-i-do)
+* [Which file system should the SD card be formatted with?](#which-file-system-should-the-SD-card-be-formatted-with)
 * [Rebar 3 crashes when deploying my project. What should I do?](#rebar-3-crashes-when-deploying-my-project-what-should-i-do)
 
 ### Can I run Elixir applications on GRiSP?
@@ -34,6 +35,17 @@ Sometimes it is necessary to install FTDI drivers for the chip that is on the bo
 ### Which file system should the SD card be formatted with?
 
 You should format your SD cards as FAT32 (_not_ exFAT).
+#### MacOs
+You can safely use Disk Utility.
+#### Linux
+| ⚠️Linux known issue |
+|:-------------------------------|
+| If you use Linux, expecially Gparted, you could experience boot crashes with fat32 partitions bigger then 8GB.
+ We have an open issue about this: [#108](https://github.com/grisp/grisp/issues/108)|
+
+To avoid this issue please format you partition with:
+
+    sudo mkfs.fat -F32 -a -v -I /dev/your-sd-partition
 
 ### Rebar 3 crashes when deploying my project. What should I do?
 
