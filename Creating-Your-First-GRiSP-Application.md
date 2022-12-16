@@ -1,5 +1,10 @@
 Before proceeding with this guide, make sure you have set up your development environment according to [[Setting Up a Development Environment]].
 
+# Prepare your SD card
+
+:warning: Please read this FAQ before proceding:
+[Which file system should the SD card be formatted with?](https://github.com/grisp/grisp/wiki/Frequently-Asked-Questions#which-file-system-should-the-SD-card-be-formatted-with)
+
 # Creating a New Project
 
 1. First, we create a new project using the GRiSP application template. We will use the name `robot` for the project in this tutorial. The destination path `/tmp/sd_card` should be replaced with where your SD-card is mounted in your operating system. For a FAT32 formatted SD-card with the name `GRISP` the locations will most likely be:
