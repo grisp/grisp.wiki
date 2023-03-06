@@ -43,6 +43,8 @@ $ rebar3 grisp deploy
     [robot] wpa_supplicant.conf
 ===> Deployment done
 ```
+:warning: If you experience a crash please read:
+[Rebar 3 crashes when deploying my project. What should I do?](https://github.com/grisp/grisp/wiki/Frequently-Asked-Questions#rebar-3-crashes-when-deploying-my-project-what-should-i-do)
 
 3. Unmount the SD-card.
 
