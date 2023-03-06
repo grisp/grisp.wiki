@@ -48,7 +48,19 @@ To avoid this issue please format you partition with:
     sudo mkfs.fat -F32 -a -v -I /dev/your-sd-partition
 
 ### Rebar 3 crashes when deploying my project. What should I do?
-
+#### 3.19.0 & 3.20.0
+In rebar3 versions 3.19.0 and 3.20.0 the relx application does not generate `dyn_erl` script.
+This leads to a crash of our plugin at the copy step: 
+```
+$ rebar3 grisp deploy
+...
+===> Assembling release robot-0.1.0...
+===> Copying _build/grisp/rel/robot/erts-x.x.x.x/bin/dyn_erl to _build/grisp/rel/robot/erts-x.x.x.x/bin/erl failed with reason: no such file or directory
+```
+The workarounds are:
+*  Use a different version of rebar3
+*  Manually `cp _build/grisp/rel/robot/erts-x.x.x.x/bin/erl _build/grisp/rel/robot/erts-x.x.x.x/bin/dyn_erl` and try to deploy again
+#### 3.4.7
 Currently there is a bug in Rebar 3 version 3.4.7 that prevents the same plugin from being included both locally in the project `rebar.config` and globally in `~/.config/rebar3/rebar.config`. To work around this, either use Rebar 3.4.6 or 3.5.0 or later (a temporary workaround is to remove the plugin in your local project `rebar.config`).
 
 More information: https://github.com/erlang/rebar3/pull/1686
