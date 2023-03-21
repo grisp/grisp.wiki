@@ -19,7 +19,9 @@ Yes, with some tweaking. The GRiSP runtime has an emulation layer implement as p
 ```
 {profiles, [
     {test, [
+        {deps, [grisp_emulation]},
         {shell, [
+            {apps, [grisp_emulation, your_app_name]},
             {config, "config/test.config"}
         ]}
     ]}
