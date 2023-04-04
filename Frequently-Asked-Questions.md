@@ -49,6 +49,9 @@ To avoid this issue please format you partition with:
 
     sudo mkfs.fat -F32 -a -v -I /dev/your-sd-partition
 
+NB: Make sure to run `mkfs.fat` on the partition, and not the entire block device. For example, if your device is under `/dev/sdb`, make sure to use `/dev/sdb1`.
+
+
 ### Rebar 3 crashes when deploying my project. What should I do?
 #### 3.19.0 & 3.20.0
 In rebar3 versions 3.19.0 and 3.20.0 the relx application does not generate `dyn_erl` script.
