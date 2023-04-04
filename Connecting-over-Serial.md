@@ -62,11 +62,11 @@ bar
 (shell@grisp-001001)3>
 ```
 
-To detach from the picocom serial console press <kbd>Ctrl</kbd>+<kbd>a</kbd>+<kbd>x</kbd>.
+To detach from the picocom serial console press <kbd>Ctrl + a + x</kbd>.
 
 | :warning: _**Caution!**_ |
 |:-------------------------------|
-| Don't press <kbd>Ctrl</kbd>+<kbd>d</kbd>, as this will shutdown the Erlang VM running on the GRiSP board! |
+| Don't press <kbd>Ctrl + d</kbd>, as this will shutdown the Erlang VM running on the GRiSP board! |
 
 ## Alternatives
 
