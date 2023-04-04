@@ -62,7 +62,7 @@ bar
 (shell@grisp-001001)3>
 ```
 
-To detach from the picocom serial console press <kbd>Ctrl</kbd>+<kbd>a</kbd>,<kbd>Ctrl</kbd>+<kbd>x</kbd>.
+To detach from the picocom serial console press <kbd>Ctrl</kbd>+<kbd>a</kbd>+<kbd>x</kbd>.
 
 | :warning: _**Caution!**_ |
 |:-------------------------------|
