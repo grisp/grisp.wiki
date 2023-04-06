@@ -13,7 +13,7 @@ These can be extracted to any directory and configured as described in the [Use]
 
 ## Build From Source
 
-To build a VM from source you need an installation of the [GRiSP toolchain](https://github.com/grisp/grisp-software).
+To build a VM from source you need an installation of the [GRiSP2 toolchain](https://github.com/grisp/grisp2-rtems-toolchain).
 
 ### macOS Preparations
 
