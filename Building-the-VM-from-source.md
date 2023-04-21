@@ -1,6 +1,6 @@
 # Toolchain
 
-## Pre-Buil Toolchains
+## Pre-Built Toolchains
 
 The easiest way to use our toolchain is through docker. 
 Setting the following entry in the `rebar.config` will delegate to a container the build commands.
