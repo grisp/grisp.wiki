@@ -3,7 +3,7 @@
 ## Pre-Buil Toolchains
 
 The easiest way to use our toolchain is through docker. 
-Setting the following entry in the `rebar.conf` will delegate to a container the build commands.
+Setting the following entry in the `rebar.config` will delegate to a container the build commands.
 Please make sure your docker deamon is running.
    ```erlang
    % ...
