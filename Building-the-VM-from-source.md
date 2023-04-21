@@ -1,10 +1,23 @@
 # Toolchain
 
-## Pre-Built
+## Pre-Buil Toolchains
 
-_Coming soon..._
+The easiest way to use our toolchain is through docker. 
+Setting the following entry in the `rebar.conf` will delegate to a container the build commands.
+Please make sure your docker deamon is running.
+   ```erlang
+   % ...
 
-For now, here are links to the latest pre-compiled toolchain archives:
+   {grisp, [
+       % ...
+       {build, [
+           {toolchain, [
+               {docker, "grisp/grisp2-rtems-toolchain"}
+           ]}
+       ]}.
+   % ...
+   ```
+We also have a couple of pre-compiled toolchains if you do not want to use docker.
 
 * [Linux](https://grisp.s3.amazonaws.com/platforms/grisp2/toolchain/grisp2-rtems-toolchain-Linux-5.11.0-1027-azure-e2c29d3374d9046af01af570f6a85a6aa99546bb.tar.gz)
 * [macOS](https://grisp.s3.amazonaws.com/platforms/grisp2/toolchain/grisp2-rtems-toolchain-macOS-10.15.7-e2c29d3374d9046af01af570f6a85a6aa99546bb.tar.gz)
@@ -15,33 +28,7 @@ These can be extracted to any directory and configured as described in the [Use]
 
 To build a VM from source you need an installation of the [GRiSP2 toolchain](https://github.com/grisp/grisp2-rtems-toolchain).
 
-### macOS Preparations
-
-1. Install the toolchain dependencies:
-
-   ```
-   $ brew install xz
-   ```
-
-### Linux Preparations
-
-No preparations needed.
-
-### Building the Toolchain
-
-1. Clone the GRiSP toolchain:
-
-   ```
-   $ git clone https://github.com/grisp/grisp-software.git
-   $ cd grisp-software
-   ```
-
-2. Enter the `grisp-software` directory and start the build script:
-
-   ```
-   $ cd grisp-software
-   $ ./build/build.sh
-   ```
+Please refer to the main page repository [README](https://github.com/grisp/grisp2-rtems-toolchain/blob/master/README.md) and follow the instrutions on how to build.
 
 ☕️ Time to brew yourself a hot beverage! This build will take a long time on most machines, so have patience.
 
@@ -59,6 +46,9 @@ Once the toolchain is built, you can leave it in that folder. We will see later 
        {build, [
            {toolchain, [
                {directory, "/PATH/TO/GRiSP/TOOLCHAIN"}
+                % Or if you choose to use docker
+               {docker, "grisp/grisp2-rtems-toolchain"}
+                % `directory` has precedence over `docker`
            ]}
        ]}.
 
