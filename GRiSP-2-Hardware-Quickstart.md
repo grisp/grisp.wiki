@@ -55,7 +55,7 @@ The best way to interact with an Erlang VM running on a GRiSP board is via an Er
 
 To try distributed Erlang with the GRiSP demo image, you need Ethernet access to a network that has a working DHCP configuration (so that the GRiSP board can receive an IP address). The computer you use for this guide needs to be connected to this network too.
 
-**The Erlang version shipped on the first batch of GRiSP2 boards is OTP-23, which means there are now versions >= OTO 26 which are no longer compatible**
+**The Erlang version shipped on the first batch of GRiSP2 boards is OTP-23, which means there are now versions >= OTP-26 which are no longer compatible**
 
 Once the GRiSP board is plugged in to Ethernet you should see the following messages printed (either when plugging the cable in, or at boot if the cable is already plugged in by then):
 
