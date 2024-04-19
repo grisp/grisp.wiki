@@ -148,7 +148,7 @@ With the GRiSP ini file configured previously the board should have a `wlan0` in
 
 ### WPA
 
-If you want to connect to an encrypted network add the following line to the `[network]` section:
+If you want to connect to an encrypted network add the following line to the `[network]` section in `grisp2/default/common/deploy/files/grisp.ini.mustache`:
 
 ```
 wpa = wpa_supplicant.conf
