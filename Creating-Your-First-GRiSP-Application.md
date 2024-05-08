@@ -7,7 +7,7 @@ Before proceeding with this guide, make sure you have set up your development en
 
 # Creating a New Project
 
-1. First, we create a new project using the GRiSP application template. We will use the name `robot` for the project in this tutorial. The destination path `/tmp/sd_card` should be replaced with where your SD-card is mounted in your operating system. For a FAT32 formatted SD-card with the name `GRISP` the locations will most likely be:
+1. First, we create a new project using `rebar3 grisp configure`. This will start a CLI that will guide you in the creation of your project. We will use the name `robot` for the project in this tutorial. The destination path `/tmp/sd_card` should be replaced with where your SD-card is mounted in your operating system. For a FAT32 formatted SD-card with the name `GRISP` the locations will most likely be:
 
    * `/Volumes/GRISP` on macOS
    * `/media/GRISP` on Linux is common, but it can vary. Check the details for your distribution.
@@ -16,14 +16,11 @@ Before proceeding with this guide, make sure you have set up your development en
 
    ```
    $ cd ~/GRiSP
-   $ rebar3 new grispapp name=robot dest=/tmp/sd_card
-   ===> Writing robot/src/robot.erl
-   ===> Writing robot/src/robot_sup.erl
-   ===> Writing robot/src/robot.app.src
-   ===> Writing robot/rebar.config
-   ===> Writing robot/.gitignore
-   ===> Writing robot/LICENSE
-   ===> Writing robot/README.md
+   $ rebar3 grisp configure
+   App name (robot)> 
+   Erlang version (25)> 
+   SD Card Path (/path/to/SD-card)> /tmp/sd_card
+   Use Network ?(y/N)> 
    $ cd robot
    ```
 
