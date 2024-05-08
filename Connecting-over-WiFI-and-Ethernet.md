@@ -1,6 +1,37 @@
-We will use the project created in [[Creating Your First GRiSP Application]] as a base for this tutorial.
+# Setting up Wi-Fi when creating a new GRiSP project
 
-# Configuration
+When you create a [new GRiSP project](https://github.com/grisp/grisp/wiki/Creating-Your-First-GRiSP-Application), you can decide to generate the network configuration files. You can also setup a Wi-Fi connection from the CLI by entering the SSID and the PSK.
+
+1. Run the command `rebar grisp configure`
+2. Follow the steps until the CLI ask you if you want to use the Network. At that step, press "y"
+3. When the CLI asks you if you want to use Wi-Fi, press "y". The CLI will then ask you to provide the SSID and the PSK of your Wi-Fi network
+4. Proceed with the remaining options
+
+Here is an example for a Wi-Fi network with SSID "mywifi" and a psk "s3cr3tpassw0rd":
+```
+$ rebar3 grisp configure
+App name (robot)> 
+Erlang version (25)> 
+SD Card Path (/path/to/SD-card)> /tmp/GRISP
+Use Network ?(y/N)> y
+Use Wi-Fi ?(y/N)> y
+Wi-Fi SSID (My Wifi)> mywifi
+Wi-Fi Password (...)> s3cr3tpassw0rd
+Enable GRiSP.io integration ?(y/N)> 
+Enable Distributed Erlang ?(y/N)> 
+```
+When this is done, you are ready to deploy your application following this tutorial: [[Deploying a GRiSP Application]]
+
+You can also use the non-interactive mode of the command `rebar3 grisp configure`. For example using the same wifi settings:
+
+```
+rebar3 grisp configure -i false -n true -w true --dest="/tmp/GRISP" --ssid="mywifi" --psk="s3cr3tpassw0rd"
+```
+If you want to setup a static IP address jump to [this section](https://github.com/grisp/grisp/wiki/Connecting-over-WiFI-and-Ethernet/#static-ip-address-1)
+
+# Adding connectivity to existing GRISP projects.
+
+This section applies if you have an existing GRiSP project and want to add connectivity to it. As an example, we will use the project created in [[Creating Your First GRiSP Application]] as a base for this tutorial.
 
 ## Rebar
 
@@ -40,6 +71,8 @@ To this:
 The reason we are using `{epmd, none}` instead of just `epmd` is that `net_kernel` inside the Erlang VM will take care of starting EPMD internally.
 
 ## Erlang Inet
+
+⚠️ If you use [grisp.io](https://app.grisp.io/), you must skip this step
 
 Next, we need to add the necessary overlay files to the `grisp` folder in the project so that they are copied to the SD card. We need to add an `erl_inetrc` file to override Erlang's Inet settings. Any file inside `$PROJECT/grisp/<platform>/common/deploy/files` or `$PROJECT/grisp/default/common/deploy/files` will get copied onto the SD-card when deploying the project (where `<platform>` corresponds to the target GRiSP hardware platform). Any file in the `files` folder ending in `.mustache` will also be used as a template for the file named without that ending (e.g. the custom `grisp.ini` that we use below).
 
