@@ -12,6 +12,7 @@
 * [[Deploying a GRiSP Application]]
 * [[Connecting over Serial]]
 * [[Connecting over WiFI and Ethernet]]
+* [[Use your GRiSP 2 board with GRiSP.io]]
 
 ### Peripherals
 
