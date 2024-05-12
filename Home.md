@@ -3,6 +3,7 @@
 
 # Guides
 
+* ✨*New!* [[Use your GRiSP 2 board with GRiSP.io]]
 * ✨*New!* [[GRiSP 2 Hardware Quickstart]]
 
 ## Tutorials
@@ -12,7 +13,6 @@
 * [[Deploying a GRiSP Application]]
 * [[Connecting over Serial]]
 * [[Connecting over WiFI and Ethernet]]
-* [[Use your GRiSP 2 board with GRiSP.io]]
 
 ### Peripherals
 
@@ -24,6 +24,9 @@
 * [[Building the VM from Source]]
 * [[Debugging with OpenOCD]]
 * [[GRiSP2 Circuit Diagrams]]
+
+## GRISP.io
+* [[Use your GRiSP 2 board with GRiSP.io]]
 
 ## FAQ
 
