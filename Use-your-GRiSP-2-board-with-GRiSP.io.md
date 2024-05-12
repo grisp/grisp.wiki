@@ -9,15 +9,15 @@
 
 If you prefer a hands-on approach or require a custom setup, you can follow these steps:
 
-In this tutorial, we will use the name `robot` for the project. The SD card path `/tmp/sd_card` should be replaced with the path where your SD-case is mounted.
+In this tutorial, we will use the name `robot` for the project. The SD card path `/tmp/sd_card` should be replaced with the path where your SD-card is mounted.
 
 1. **Creating the project**: Follow the CLI instruction by `rebar3 grisp configure`. It will guide you in the creation of the application with all the required dependencies. In the following example, we setup a Wi-Fi connection but this can be skipped by pressing "n". We also activate distributed Erlang if you want to use the remote shell. Additionally, you will have to replace the value "MyToken" by your own private token from [grisp.io](https://app.grisp.io/grisp-manager)
 ```
    $ cd ~/GRiSP
    $ rebar3 grisp configure
-   App name (robot)> 
-   Erlang version (25)> 
-   SD Card Path (/path/to/SD-card)> /tmp/sd_card
+   App name (robot)> # Enter the name of your application
+   Erlang version (25)> # Specify the Erlang version to use, default is version 25
+   SD Card Path (/path/to/SD-card)> # Define the path to the SD card where the application will be deployed
    Use Wi-Fi ?(y/N)> y # Here if you want to use ethernet press "n"
    Use Network ?(y/N)> y
    Wi-Fi SSID (My Wifi)> my_wifi
