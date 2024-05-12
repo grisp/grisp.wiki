@@ -21,6 +21,9 @@
 * [[Debugging with OpenOCD]]
 * [[GRiSP2 Circuit Diagrams]]
 
+## GRISP.io
+* [[Use your GRiSP 2 board with GRiSP.io]]
+
 ## FAQ
 
 * [[Frequently Asked Questions]]
