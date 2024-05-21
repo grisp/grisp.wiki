@@ -1,8 +1,17 @@
+_⚠️ Requirements: Before proceeding with this guide, ensure you have set up your development environment and create your application according to [[Setting Up a Development Environment]] and [[Creating Your First GRiSP Application]]._
+
+**Table of content**
+
+- [Deployment](#deployment)
+  - [Steps](#steps)
+- [Automate Pre- and Post-Tasks](#automate-pre--and-post-tasks)
+- [Navigation](#navigation)
+
 # Deployment
 
-Deploying your application to an SD-card is performed by the Rebar 3 GRiSP plugin. It will download a pre-built Erlang VM for GRiSP and create a normal Erlang release produced by Rebar which uses this VM.
+Deploying your application to an SD-card is performed by the `rebar3 grisp plugin`. It will download a pre-built Erlang VM for GRiSP and create a standard Erlang release produced by `rebar` which uses this VM.
 
-The application and its release will get deployed to the directory configured in `grisp` → `deploy` → `destination`:
+The application and its release will get deployed to the directory configured in `rebar.config` file at `grisp` → `deploy` → `destination`. 
 
 ```
 {grisp, [
@@ -12,6 +21,8 @@ The application and its release will get deployed to the directory configured in
     ]}
 ]}.
 ```
+
+Make sure to update this configuration if necessary to point to your SD card path.
 
 | :information_source: _**Tip**_ |
 |:-------------------------------|
@@ -71,8 +82,14 @@ In `rebar.config` under the GRiSP deploy section, change it to look like the fol
 
 This will clear the SD-card as preparation and unmount after the deployment is finished.
 
-***NOTE:*** Make sure the destination path and unmounting method is correct for your operating system, see [Creating Your First GRiSP Application - Creating a New Project](https://github.com/grisp/grisp/wiki/Creating-Your-First-GRiSP-Application#creating-a-new-project).
+_**NOTE:** Make sure the destination path and unmounting method is correct for your operating system, for help setting the destination path correctly, see [Creating Your First GRiSP Application - Creating a New Project](https://github.com/grisp/grisp/wiki/Creating-Your-First-GRiSP-Application#creating-a-new-project) to check where the destination should be._
 
-# Next Step
+# Navigation
 
-Continue with the guide [[Connecting over Serial]].
+📚 You can find an index of all our tutorials, guides, and documentation on the [[front page of the wiki|Home]].
+
+🚀 If you have any questions or encounter issues, you can either open an issue [here](https://github.com/grisp/grisp/issues) on GitHub or join the Erlang Slack workspace and start a conversation in the [GRISP channel](https://app.slack.com/huddle/T055DJ9UH/C8DSPE9AP). There, you'll find a community of users and developers ready to assist you with any queries or problems you may have.
+
+| Previous | Home | Next         |
+| -------- | ---- | ------------ |
+| [[Creating Your First GRiSP Application]] | [[Wiki Home\|Home]] | [[Connecting over Serial]]|
