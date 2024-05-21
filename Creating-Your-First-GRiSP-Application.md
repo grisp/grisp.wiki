@@ -10,7 +10,7 @@ _⚠️ Requirements: Before proceeding with this guide, ensure you have set up 
 # Prepare your SD card
 
 You should format your SD cards as `FAT32` (not exFAT). Please read this FAQ to know how prepare your SD card before proceding:
-[How to Format the SD Card with the Correct File System](https://github.com/grisp/grisp/wiki/Frequently-Asked-Questions#which-file-system-should-the-SD-card-be-formatted-with)
+[Which file system should the SD card be formatted with?](https://github.com/grisp/grisp/wiki/Frequently-Asked-Questions#which-file-system-should-the-SD-card-be-formatted-with)
 
 # Creating a New Project
 
