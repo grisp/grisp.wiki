@@ -4,7 +4,7 @@
 
 ![Close-up of GRiSP 2 board](https://www.grisp.org//images/GRiSP2.jpg)
 
-**Table of content**
+**📖 Table of content**
 
 - [Boot Loader and Software](#boot-loader-and-software)
 - [Guide](#guide)
