@@ -188,6 +188,7 @@ You can find an index of all our tutorials, guides, and documentation on the [[f
 
 🚀 If you have any questions or encounter issues, you can either open an issue [here](https://github.com/grisp/grisp/issues) on GitHub or join the Erlang Slack workspace and start a conversation in the [GRISP channel](https://app.slack.com/huddle/T055DJ9UH/C8DSPE9AP). There, you'll find a community of users and developers ready to assist you with any queries or problems you may have.
 
-| Previous | Home | Next         |
-| -------- | ---- | ------------ |
+
+| ⬅️ Previous | 🏠 Home | Next ➡️        |
+| ----------- | -------- | -------------- |
 | - | [[Home\|Home]] | [[Setting Up a Development Environment\|Setting Up a Development Environment]]|
