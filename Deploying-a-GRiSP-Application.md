@@ -1,6 +1,6 @@
 _⚠️ Requirements: Before proceeding with this guide, ensure you have set up your development environment and create your application according to [[Setting Up a Development Environment]] and [[Creating Your First GRiSP Application]]._
 
-**Table of content**
+**📖 Table of content**
 
 - [Deployment](#deployment)
   - [Steps](#steps)
