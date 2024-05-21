@@ -1,6 +1,6 @@
 _All instructions on this page are expected to be performed in a terminal, such as Terminal.app that comes with macOS._
 
-**Table of content**
+**📖 Table of content**
 
 - [Pre-setup](#pre-setup)
 - [Erlang Installation](#erlang-installation)
