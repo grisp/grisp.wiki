@@ -1,14 +1,42 @@
-The GRiSP board exposes two serial interfaces over its USB port. The first is for debugging and flashing the bootloader. The second is where you will have bootmessages and finally a functional Erlang shell.
+**Table of content**
+
+- [Finding the USB TTY Device](#finding-the-usb-tty-device)
+  - [Linux](#linux)
+    - [WSL2](#wsl2)
+  - [macOS](#macos)
+- [Connecting](#connecting)
+  - [Alternatives](#alternatives)
+    - [rlwrap](#rlwrap)
+    - [Serial.app (macOS)](#serialapp-macos)
+    - [screen](#screen)
+- [Notes](#notes)
+  - [Local Echo](#local-echo)
+- [Navigation](#navigation)
 
 # Finding the USB TTY Device
 
+The GRiSP board has two serial interfaces over its USB port:
+
+- **Debugging and Bootloader Flashing**: The `tty USB 0` interface.
+- **Boot Messages and Erlang Shell**: The `tty USB 1` interface, where you'll see boot messages and access the Erlang shell.
+
+This `tty` interface means you interact with the device using text commands.
+
 ## Linux
 
-On most distributions the device we want to connect is `/dev/ttyUSB1`. You can verify where the two FTDI USB Serial USB Device converters ended up by running `dmesg` after connecting your GRiSP board.
+When you connect your GRiSP board to a Linux computer, it appears as a device named `/dev/ttyUSB1`. This is the interface through which you can communicate with your GRiSP board from your computer.
+
+To check where your GRiSP board is connected, you can use the `dmesg` command in your terminal immediately after plugging in the board. This command displays a log of recent system messages, including information about newly connected devices.
+
+_Note: When you plug your GRiSP board into the computer, it shows up as `ftdi_sio ttyUSB1`.  Inside, `FTDI` chips act like translators, converting signals between `USB` (your computer's format) and `serial` (the board's format), making communication seamless._
+
+### WSL2
+
+To connect a USB device to a Linux distribution running on WSL 2, follow this tutorial: [Connect USB devices](https://learn.microsoft.com/en-us/windows/wsl/connect-usb). Once connected, you can proceed as you would on a regular Linux system.
 
 ## macOS
 
-On macOS you can list the USB serial devices like this:
+On macOS you can list the USB serial devices you need like this:
 
 ```console
 $ ls /dev/*usb*
@@ -17,49 +45,41 @@ $ ls /dev/*usb*
 
 ```
 
-We want the TTY devices, and specifically the second one (the first is the debugging interface). In this example the serial number of the GRiSP board is `1001`, and the device we want is `/dev/tty.usbserial-010011`.
+We want the `tty` devices, and specifically the second one (the first is the debugging interface). In this example the serial number of the GRiSP board is `1001`, so the device we want is `/dev/tty.usbserial-010011`.
 
 To find the exact device to use you can use the following command:
 ```
-ls /dev/tty*usb*<serial>*1
+ls /dev/tty*usb*<<serial>>*1
 ```
-where `<serial>` is the serial number of your GRiSP board.
+Replace `<<serial>>` for the serial number of your GRiSP board.
 
 # Connecting
 
-This guide will use `/dev/example` as a placeholder for the actual full path to the device discovered above. The correct baud rate to use is `115200`.
+This guide will walk you through connecting to your GRiSP board over serial communication using a program called [picocom](https://github.com/npat-efault/picocom).
 
-The suggested way to connect over serial is to use [picocom](https://github.com/npat-efault/picocom).
+On Debian/Ubuntu, you can install picocom by running the following command:
 
-Install on Debian/Ubuntu:
-```
+```console
 sudo apt-get install picocom
 ```
 
-Install on macOS (with Homebrew).
-```
+On macOS users (with Homebrew), picocom can be installed with the following command:
+
+```console
 brew install picocom
 ```
 
-Connect to the correct USB device using the following command:
+Now that picocom is installed, we can proceed to establish the serial connection. The `/dev/example` placeholder will represent the actual path to the USB device we discovered earlier. The baud rate, which determines the speed of data transmission during communication, will be set to `115200`, a common speed for serial communication.
 
-```
-picocom /dev/example --baud 115200 --echo
-```
-
-Example typing `foo.<enter>bar.<enter>` after booting and connecting:
+Once the connection is established, if you type `foo.` and press `<Enter>`, you'll observe the following interaction:
 
 ```console
 $ picocom /dev/example --baud 115200 --echo
 ...
 Terminal ready
-foo.
-foo.
+foo. 
 foo
-(shell@grisp-001001)2> bar.
-bar.
-bar
-(shell@grisp-001001)3>
+(shell@grisp-001001)2> 
 ```
 
 To detach from the picocom serial console press <kbd>Ctrl + a + x</kbd>.
@@ -124,6 +144,14 @@ If you use line editing (either with [`rlwrap`](#rlwrap) or [Serial](#serialapp-
 
 Using `screen` at the moment you will have to work "blind" when tying characters or [connect over the network](https://github.com/grisp/grisp/wiki/Wireless-Remote-Erlang-Shell).  Having an Editor buffer ready from where Erlang command-lines can be cut  and pasted is also handy.
 
-# Next Step
+# Navigation
 
-Continue with the guide [[Connecting over WiFI and Ethernet]].
+📚 You can find an index of all our tutorials, guides, and documentation on the [[front page of the wiki|Home]].
+
+🚀 If you have any questions or encounter issues, you can either open an issue [here](https://github.com/grisp/grisp/issues) on GitHub or join the Erlang Slack workspace and start a conversation in the [GRISP channel](https://app.slack.com/huddle/T055DJ9UH/C8DSPE9AP). There, you'll find a community of users and developers ready to assist you with any queries or problems you may have.
+
+⚠️ If you're following the [[GRiSP 2 Hardware Quickstart]] tutorial, return to continue there and do not proceed to the next section.
+
+| ⬅️ Previous | 🏠 Home | Next ➡️        |
+| -------- | ---- | ------------ |
+| - | [[Home\|Home]] | [[Connecting over WiFI and Ethernet]]|
