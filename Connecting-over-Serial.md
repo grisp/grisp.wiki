@@ -1,4 +1,4 @@
-**Table of content**
+**📖 Table of content**
 
 - [Finding the USB TTY Device](#finding-the-usb-tty-device)
   - [Linux](#linux)
