@@ -1,4 +1,4 @@
-**Table of content**
+**📖 Table of content**
 - [Pre-setup](#pre-setup)
   - [Install all dependencies](#install-all-dependencies)
     - [Ubuntu 16.04](#ubuntu-1604)
