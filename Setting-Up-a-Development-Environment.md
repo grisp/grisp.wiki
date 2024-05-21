@@ -1,4 +1,4 @@
-# Setting Up a Development Environment
+# Installing Development Tools
 
 To develop GRiSP applications, ensure you have the following:
 
