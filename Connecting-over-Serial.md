@@ -6,7 +6,7 @@
   - [macOS](#macos)
 - [Connecting](#connecting)
   - [Alternatives](#alternatives)
-    - [rlwrap](#rlwrap)
+    - [rlwrap (line editing capabilities)](#rlwrap-line-editing-capabilities)
     - [Serial.app (macOS)](#serialapp-macos)
     - [screen](#screen)
 - [Notes](#notes)
@@ -90,27 +90,31 @@ To detach from the picocom serial console press <kbd>Ctrl + a + x</kbd>.
 
 ## Alternatives
 
-### rlwrap
+### rlwrap (line editing capabilities)
 
 To get line editing capabilities, you can use the readline wrap utility `rlwrap` together with picocom (or screen).
 
 Install on Debian/Ubuntu:
-```
+
+```console
 sudo apt-get install rlwrap
 ```
 
 Install on macOS (with Homebrew).
-```
+
+```console
 brew install rlwrap
 ```
 
 You can then use it to get line editing for the serial console (including persistent history):
 
-```
+```console
 rlwrap --always-readline picocom /dev/example ...
 ```
 
-The drawback is that you cannot use the picocom key commands anymore and have to use <kbd>Ctrl</kbd>+<kbd>c</kbd> instead to quit.
+| :warning: _**Caution!**_ |
+|:-------------------------------|
+| You cannot use the picocom key commands anymore, you have to use <kbd>Ctrl</kbd>+<kbd>c</kbd> instead to quit. |
 
 ### Serial.app (macOS)
 
