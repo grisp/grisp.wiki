@@ -1,3 +1,5 @@
+- [[Wiki Home|Home]]
+
 # Guides
 * ✨New! [[Use your GRiSP 2 board with GRiSP.io]]
 * ✨*New!* [[GRiSP 2 Hardware Quickstart]]
