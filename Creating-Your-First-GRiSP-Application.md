@@ -1,6 +1,6 @@
 _⚠️ Requirements: Before proceeding with this guide, ensure you have set up your development environment according to [[Setting Up a Development Environment]]._
 
-**Table of content**
+**📖 Table of content**
 
 - [Prepare your SD card](#prepare-your-sd-card)
 - [Creating a New Project](#creating-a-new-project)
