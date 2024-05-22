@@ -1,4 +1,4 @@
-- [[Wiki Home|Home]]
+- [[Home Wiki|Home]]
 
 # Guides
 * ✨New! [[Use your GRiSP 2 board with GRiSP.io]]
