@@ -2,8 +2,8 @@
 <img alt="GRiSP Erlang Runtime" src="https://github.com/grisp/grisp/blob/master/doc/images/GRiSP_Logotype_positiv.svg" width="20%" align="right">
 
 GRiSP Ecosystem:
-* ⚙️ [GRiSP 2 Board](https://www.grisp.org/): A board for building embedded systems with Erlang and Elixir. See the [[GRiSP 2 Hardware Quickstart]] and the [Tutorials section](#tutorials) for more.
-* 🌐 [grisp.io](https://grisp.io/): A cloud-to-edge IoT distributed platform that uses GRiSP 2 boards. See the [[Use your GRiSP 2 board with GRiSP.io]] and the [GRiSP.io section](#grispio) for more.
+* ⚙️ [GRiSP 2 Board](https://www.grisp.org/): A board for building embedded systems with Erlang and Elixir. 
+* 🌐 [grisp.io](https://grisp.io/): A cloud-to-edge IoT distributed platform that uses GRiSP 2 boards. 
 
 # Guides
 * ✨*New!* [[GRiSP 2 Hardware Quickstart]]
