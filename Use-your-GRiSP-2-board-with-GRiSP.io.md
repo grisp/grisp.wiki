@@ -1,3 +1,12 @@
+⚠️ _Prerequisites: This tutorial assumes you have a **GRiSP 2 Board**, a **Micro-B USB cable** (for power), an **internet connection** (via Ethernet cable or WiFi), and a **[grisp.io verified account](https://app.grisp.io/login)** to obtain the Token._
+
+**📖 Table of content**
+
+- [Link a device](#link-a-device)
+  - [Automatic linking (ethernet only)](#automatic-linking-ethernet-only)
+  - [Manual linking (Ethernet and Wi-Fi)](#manual-linking-ethernet-and-wi-fi)
+- [Navigation](#navigation)
+
 # Link a device
 ## Automatic linking (ethernet only)
 1. **Download** the prebuilt Application linked to your account on [grisp.io](https://app.grisp.io/grisp-manager)
@@ -35,3 +44,13 @@ In this tutorial, we will use the name `robot` for the project. The SD card path
 ```
 grisp_connect:link_device().
 ```
+
+
+# Navigation
+
+🚀  If you have any questions or encounter issues, you can either open an issue [here](https://github.com/grisp/grisp/issues) on GitHub, post on the [GRISP forum](https://erlangforums.com/c/grisp-forum/67), or join the Erlang Slack workspace and start a conversation in the [GRISP channel](https://app.slack.com/huddle/T055DJ9UH/C8DSPE9AP). There, you'll find a community of users and developers ready to assist you with any queries or problems you may have.
+
+
+| ⬅️ Previous | 🏠 Home | Next ➡️        |
+| ----------- | -------- | -------------- |
+| - | [[Home\|Home]] | -|
