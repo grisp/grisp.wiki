@@ -1,36 +1,36 @@
-- [[Home Wiki|Home]]
+🏠 [[Home Wiki|Home]]
 
 # Guides
-* ✨New! [[Use your GRiSP 2 board with GRiSP.io]]
 * ✨*New!* [[GRiSP 2 Hardware Quickstart]]
+* ✨*New!* [[Use your GRiSP 2 board with GRiSP.io]]
 
 ## Tutorials
-
-* [[Setting Up a Development Environment]]
-* [[Creating Your First GRiSP Application]]
-* [[Deploying a GRiSP Application]]
-* [[Connecting over Serial]]
-* [[Connecting over WiFI and Ethernet]]
-* Peripherals: [[PmodNAV Tutorial]]  
+* ⚙️ [[Setting Up a Development Environment]]
+* ⚙️ [[Creating Your First GRiSP Application]]
+* ⚙️ [[Deploying a GRiSP Application]]
+* ⚙️ [[Connecting over Serial]]
+* ⚙️ [[Connecting over WiFI and Ethernet]]
+* ⚙️ Peripherals: [[PmodNAV Tutorial]]  
 
 ### Advanced Tutorials
-* [[Updating Boot Loader]]
-* [[Build Boot Loader]]
-* [[Building the VM from Source]]
-* [[Debugging with OpenOCD]]
-* [[GRiSP2 Circuit Diagrams]]
+* ⚙️ [[Updating Boot Loader]]
+* ⚙️ [[Build Boot Loader]]
+* ⚙️ [[Building the VM from Source]]
+* ⚙️ [[Debugging with OpenOCD]]
+* ⚙️ [[GRiSP2 Circuit Diagrams]]
 
 ## GRISP.io
-* [[Use your GRiSP 2 board with GRiSP.io]]
+* 🌐 [[Use your GRiSP 2 board with GRiSP.io]]
 
 ## FAQ
 
-* [[Frequently Asked Questions]]
+* ❓ [[Frequently Asked Questions]]
 
 # Documentation
 
-* [[NIF Support]]
+* 📜 [Runtime API](https://hexdocs.pm/grisp/)
+* 📜 [[NIF Support]]
 
 # Development
 
-* [[Project Roadmap]]
+* 🚧 [[Project Roadmap]]
