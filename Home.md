@@ -5,6 +5,8 @@ GRiSP Ecosystem:
 * ⚙️ [GRiSP 2 Board](https://www.grisp.org/): A board for building embedded systems with Erlang and Elixir. 
 * 🌐 [grisp.io](https://grisp.io/): A cloud-to-edge IoT distributed platform that uses GRiSP 2 boards. 
 
+🚀 For questions or issues, open an issue on [GitHub](https://github.com/grisp/grisp/issues), post on the [GRISP forum](https://erlangforums.com/c/grisp-forum/67), or join the Erlang Slack workspace and visit the [GRISP channel](https://app.slack.com/huddle/T055DJ9UH/C8DSPE9AP) for community support.
+
 # Guides
 * ✨*New!* [[GRiSP 2 Hardware Quickstart]]
 * ✨*New!* [[Use your GRiSP 2 board with GRiSP.io]]
