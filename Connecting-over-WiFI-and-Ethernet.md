@@ -1,14 +1,36 @@
+**📖 Table of content**
+
+- [Setting up Wi-Fi when creating a new GRiSP project](#setting-up-wi-fi-when-creating-a-new-grisp-project)
+- [Adding connectivity to existing GRISP projects](#adding-connectivity-to-existing-grisp-projects)
+  - [Erlang Port Mapping Daemon (EPMD)](#erlang-port-mapping-daemon-epmd)
+  - [Erlang Inet](#erlang-inet)
+    - [Finding out the IP address of the GRiSP board when using DHCP](#finding-out-the-ip-address-of-the-grisp-board-when-using-dhcp)
+  - [GRiSP INI](#grisp-ini)
+  - [Configuring Ethernet (Grisp2 only)](#configuring-ethernet-grisp2-only)
+    - [Static IP address by the Ethernet interface](#static-ip-address-by-the-ethernet-interface)
+  - [Configuring WiFi](#configuring-wifi)
+    - [WPA](#wpa)
+    - [Static IP address by the WiFi interface](#static-ip-address-by-the-wifi-interface)
+- [Deploy](#deploy)
+- [Connect](#connect)
+  - [Remote Shell](#remote-shell)
+  - [Connect External Node](#connect-external-node)
+    - [Rebar](#rebar)
+    - [Pure Erlang: use just Erlang to connect](#pure-erlang-use-just-erlang-to-connect)
+- [Navigation](#navigation)
+
 # Setting up Wi-Fi when creating a new GRiSP project
 
-When you create a [new GRiSP project](https://github.com/grisp/grisp/wiki/Creating-Your-First-GRiSP-Application), you can decide to generate the network configuration files. You can also setup a Wi-Fi connection from the CLI by entering the SSID and the PSK.
+When you create a [new GRiSP project](https://github.com/grisp/grisp/wiki/Creating-Your-First-GRiSP-Application), you can set up the network configuration files, including Wi-Fi connection, from the CLI by entering the SSID and the PSK. Here's how to do it:
 
-1. Run the command `rebar grisp configure`
-2. Follow the steps until the CLI ask you if you want to use the Network. At that step, press "y"
-3. When the CLI asks you if you want to use Wi-Fi, press "y". The CLI will then ask you to provide the SSID and the PSK of your Wi-Fi network
-4. Proceed with the remaining options
+1. Run the `rebar grisp configure` command.
+2. Follow the prompts until it asks if you want to use the network. Press `y` for yes.
+3. When asked if you want to use Wi-Fi, press `y` again. Then enter your Wi-Fi `SSID` and `PSK` (password) when prompted.
+4. Continue with the remaining prompts.
 
-Here is an example for a Wi-Fi network with SSID "mywifi" and a psk "s3cr3tpassw0rd":
-```
+Here is an example for a Wi-Fi network with SSID "mywifi" and a password "s3cr3tpassw0rd":
+
+```console
 $ rebar3 grisp configure
 App name (robot)> 
 Erlang version (25)> 
@@ -20,30 +42,28 @@ Wi-Fi Password (...)> s3cr3tpassw0rd
 Enable GRiSP.io integration ?(y/N)> 
 Enable Distributed Erlang ?(y/N)> 
 ```
-When this is done, you are ready to deploy your application following this tutorial: [[Deploying a GRiSP Application]]
+
+After this, you're ready to deploy your application. Follow the instructions in the tutorial: [[Deploying a GRiSP Application]].
 
 You can also use the non-interactive mode of the command `rebar3 grisp configure`. For example using the same wifi settings:
 
-```
+```console
 rebar3 grisp configure -i false -n true -w true --dest="/tmp/GRISP" --ssid="mywifi" --psk="s3cr3tpassw0rd"
 ```
-If you want to setup a static IP address jump to [this section](https://github.com/grisp/grisp/wiki/Connecting-over-WiFI-and-Ethernet/#static-ip-address-1)
 
-# Adding connectivity to existing GRISP projects.
+If you need to set up a static IP address jump to [this section](https://github.com/grisp/grisp/wiki/Connecting-over-WiFI-and-Ethernet/#static-ip-address-1).
 
-This section applies if you have an existing GRiSP project and want to add connectivity to it. As an example, we will use the project created in [[Creating Your First GRiSP Application]] as a base for this tutorial.
+# Adding connectivity to existing GRISP projects
 
-## Rebar
+This section is for adding connectivity to an existing GRiSP project. We'll use the project created in [[Creating Your First GRiSP Application]] as a base for this tutorial, which initially did not include network.
 
-First, we need to add the native Erlang implementation of Erlang Port Mapping Daemon (EPMD) as a dependency to our project. This is because the EPMD that ships with Erlang by default is running as a separate process, which is not possible on the GRiSP board since we are running Erlang as the kernel itself.
+## Erlang Port Mapping Daemon (EPMD)
 
-Update `rebar.config` and add the Erlang implementation of EPMD as a dependency to your GRiSP project. Change the following line:
+First, let's integrate the Erlang Port Mapping Daemon (EPMD) into our project. EPMD is crucial for managing distributed Erlang nodes, serving as a registry to track active nodes on hosts and ports, enabling communication in distributed systems. In GRiSP projects, EPMD facilitates communication between Erlang nodes on the GRiSP board and other network nodes.
 
-```erlang
-{deps, [grisp]}.
-```
+By default, EPMD runs as a separate process, but on the GRiSP board where Erlang is the kernel, this setup isn't feasible. Thus, we'll update `rebar.config` to include EPMD as a dependency:
 
-To this:
+Update `rebar.config` to include EPMD as a dependency. Add the following line:
 
 ```erlang
 {deps, [
@@ -52,15 +72,7 @@ To this:
 ]}.
 ```
 
-You also need to include the EPMD application into the release further down in `rebar.config`. Change the following lines:
-
-```erlang
-{relx, [
-    {release, {my_project, "0.1.0"}, [my_project]}
-]}.
-```
-
-To this:
+Update also the `relx` section in `rebar.config` file to include the EPMD application:
 
 ```erlang
 {relx, [
@@ -68,13 +80,20 @@ To this:
 ]}.
 ```
 
-The reason we are using `{epmd, none}` instead of just `epmd` is that `net_kernel` inside the Erlang VM will take care of starting EPMD internally.
+We are using `{epmd, none}` instead of just `epmd` because specifying `none` tells Erlangs VM's `net_kernel` to handle EPMD internally, avoiding the need for an external process..
 
 ## Erlang Inet
 
-⚠️ If you use [grisp.io](https://app.grisp.io/), you must skip this step
+⚠️ If you use [grisp.io](https://app.grisp.io/), you must skip this step.
 
-Next, we need to add the necessary overlay files to the `grisp` folder in the project so that they are copied to the SD card. We need to add an `erl_inetrc` file to override Erlang's Inet settings. Any file inside `$PROJECT/grisp/<platform>/common/deploy/files` or `$PROJECT/grisp/default/common/deploy/files` will get copied onto the SD-card when deploying the project (where `<platform>` corresponds to the target GRiSP hardware platform). Any file in the `files` folder ending in `.mustache` will also be used as a template for the file named without that ending (e.g. the custom `grisp.ini` that we use below).
+To prepare your project for deployment, we need to include certain overlay files in:
+
+- `$PROJECT/grisp/default/common/deploy/files` folder.
+- `$PROJECT/grisp/<plataform>/common/deploy/files` folder (`<platform>` corresponds to the target GRiSP hardware platform like `grisp_base` or `grisp2`).
+
+These files will be copied to the SD card during project deployment. Additionally, any file in the `files` folder ending in `.mustache` will serve as a template for the file with the same name but without the `.mustache` ending. For example, the custom `grisp.ini.mustache` and the `grisp.ini` follows this pattern.
+
+In this section we are going to change the `erl_inetrc` file to override Erlang's Inet settings.
 
 First create the directory structure in the root of your project:
 
@@ -100,13 +119,24 @@ Create a new file at `grisp/default/common/deploy/files/erl_inetrc` with the con
 {lookup, [file, dns]}.
 ```
 
-where `{X,X,X,X}` is replaced with the IP-number of your development host that you want to connect from (e.g. `{192,168,1,103}`) and `"Host"` is replaced with the hostname of that machine (e.g. `"MyLaptop"`).
+Replace `{X,X,X,X}` with the IP address of your development host that you want to connect from (e.g. `{192,168,1,103}`) and `"Host"` with the hostname of that machine (e.g. `"MyLaptop"`).
+
+You can find your hostname and IP address like this:
+
+- macOS:
+  - Hostname: `hostname` command.
+  - IP Address: Use `ipconfig getifaddr en0` command.
+- Linux:
+  - Hostname: `hostname`.
+  - IP Address: Use `hostname -I`.
 
 ### Finding out the IP address of the GRiSP board when using DHCP
 
-One way is to look into the DHCP server and figure out which new devices have shown up.  How this is done depends on the DHCP server used.  One surefire way is to connect via serial to the board and find out the IP address via the shell:
+To find the GRiSP board's IP address when using Dynamic Host Configuration Protocol (DHCP), you can check the DHCP server to see which new devices have connected.
 
-```
+Another method is to connect to the board via serial and access the shell. Once in the shell, you can run the command `inet:getifaddrs()`:
+
+```erlang
 (myapp@grisp123)1> inet:getifaddrs().
 {ok,[{"lo0",
       [{flags,[up,loopback,running,multicast]},
@@ -114,54 +144,52 @@ One way is to look into the DHCP server and figure out which new devices have sh
        {netmask,{255,255,255,0}}]},
      {"wlan0",
       [{flags,[up,broadcast,running,multicast]},
-       {addr,{192,168,1,234}},
+       {addr,{192,168,1,234}}, % IP address
        {netmask,{255,255,255,0}},
        {broadaddr,{192,168,1,255}}]}]}
 ```
 
-Here we can see that the IP address of this particular GRiSP board is `192.168.1.234`
+This command will display information about the network interfaces, including the IP address assigned to the board. In the example provided, the IP address of the GRiSP board is `192.168.1.234`.
 
 ## GRiSP INI
 
-We also need to override the default `grisp.ini` file to start Erlang correctly with the right parameters. Start by copying the default for your target platform, `grisp_base` or `grisp2`:
+To ensure Erlang starts correctly with the appropriate parameters, we need to override the default `grisp.ini` file. Begin by copying the default file for your target platform, either `grisp_base` or `grisp2`:
 
-* [`grisp/grisp_base/common/deploy/files/grisp.ini.mustache`](https://github.com/grisp/grisp/blob/master/grisp/grisp_base/common/deploy/files/grisp.ini.mustache)
-* [`grisp/grisp2/common/deploy/files/grisp.ini.mustache`](https://github.com/grisp/grisp/blob/master/grisp/grisp2/common/deploy/files/grisp.ini.mustache)
+- [`grisp/grisp_base/common/deploy/files/grisp.ini.mustache`](https://github.com/grisp/grisp/blob/master/grisp/grisp_base/common/deploy/files/grisp.ini.mustache)
+- [`grisp/grisp2/common/deploy/files/grisp.ini.mustache`](https://github.com/grisp/grisp/blob/master/grisp/grisp2/common/deploy/files/grisp.ini.mustache)
 
-Place the file at the same location in your project, e.g. `grisp/grisp2/common/deploy/files/grisp.ini.mustache` for a GRiSP 2 project. Next, we need to modify the file to enable networking and distributed Erlang.
+Place the copied file in the corresponding location within your project, such as `grisp/grisp2/common/deploy/files/grisp.ini.mustache` for a `GRiSP 2` project. Next, modify the file to enable networking and distributed Erlang.
 
-1. Under the `[erlang]` section, append the `args` with: `-internal_epmd epmd_sup -kernel inetrc "./erl_inetrc" -sname {{release_name}} -setcookie MyCookie` where `MyCookie` is the cookie you want to use. This will enable distributed Erlang with a pre-defined password cookie.
-2. Under the `[network]` section, make sure the flag `ip_self` is set to `dhcp` and `wlan` is set to `enable`:
+1. In the `[erlang]` section, add the following arguments to the `args` parameter: `-internal_epmd epmd_sup -kernel inetrc "./erl_inetrc" -sname {{release_name}} -setcookie MyCookie`, replacing `MyCookie` with your desired cookie. This enables distributed Erlang with a predefined password cookie.
+2. Ensure the `[network]` section contains the flag `ip_self=dhcp` and `wlan=enable` to enable DHCP for the Ethernet port and Wi-Fi respectively:
+
    ```ini
    [network]
    ip_self = dhcp
    wlan=enable
    ```
+
 3. The hostname is automatically generated based on your board's serial number (e.g. `grisp-001001`) but if you want to customize it, you can use the `hostname` flag:
+
    ```ini
    [network]
    ...
    hostname = my_grisp_board
    ```
-With that configuration both GRiSP 1 and 2 boards will try to connect to the first open WiFi network it will find.
-In addition, the Ethernet port of the GRiSP 2 board with be setup using DHCP. For instructions of how to connect to an encrypted Wi-Fi network with a password, see the [Configuring Wi-Fi](#configuring-wi-fi) chapter.
+
+With this configuration, both GRiSP 1 and 2 boards will try to connect to the first open Wi-Fi network. Additionally, the Ethernet port of the GRiSP 2 board will be configured using DHCP.
+
+For instructions on connecting to an encrypted Wi-Fi network with a password, refer to the [Configuring Wi-Fi](#configuring-wifi) section of this chapter.
 
 ## Configuring Ethernet (Grisp2 only)
 
-With the previous configuration, Ethernet should already be working, and an ethernet interface named `ffec0` should be created. To disable WiFi and use only the wired Ethernet port, the line `wlan=enable` could be removed from `grisp.ini.mustache`:
+With the previous configuration of [EPMD](#erlang-port-mapping-daemon-epmd), [Erlang Inet](#erlang-inet) and [grisp.ini](#grisp-ini), Ethernet should already be operational, and an Ethernet interface named `ffec0` should be established. To exclusively utilize the wired Ethernet port and disable Wi-Fi, you can remove the line `wlan=enable` from `grisp.ini.mustache`.
 
-```ini
-[network]
-ip_self = dhcp
-```
+### Static IP address by the Ethernet interface
 
+To enforce the IP address to be used by the Ethernet interface, you'll need to provide the DHCP client configuration file. Create the file `grisp/default/common/deploy/files/dhcpcd.conf`:
 
-### Static IP address
-
-To enforce the IP address to be used by the ethernet interface, the DHCP client configuration file should be provided.
-Create the file `grisp/default/common/deploy/files/dhcpcd.conf`:
-
-```
+```conf
 interface ffec0
 static ip_address=X.X.X.X/24
 static routers=Y.Y.Y.Y
@@ -170,26 +198,26 @@ static domain_name_servers=Z1.Z1.Z1.Z1 Z2.Z2.Z2.Z2
 ```
 
 Replace the following:
- - `X.X.X.X` with the IP address you want for the Ethernet interface of the GRiSP 2 board.
- - `Y.Y.Y.Y` with the IP of your network gateway router.
- - `Z1.Z1.Z1.Z1` and `Z2.Z2.Z2.Z2` with the IP of the DSN server you want the board to use, note that you can specify only one if needed.
 
+- `X.X.X.X`: This should be replaced with the desired IP address for the Ethernet interface of your GRiSP 2 board.
+- `Y.Y.Y.Y`: Use the IP address of your network gateway router. On macOS, you can find it by running `netstat -nr | grep default` in the Terminal. On Linux, use `ip route | grep default`.
+- `Z1.Z1.Z1.Z1` and `Z2.Z2.Z2.Z2`: These should be replaced with the IP addresses of the DNS servers you want the board to use. You can specify only one if needed.
 
 ## Configuring WiFi
 
-With the GRiSP ini file configured previously the board should have a `wlan0` interface that will try to connect to the first open WiFi network.
+With the [grisp.ini](#grisp-ini) file configured previously the board should have a `wlan0` interface that will try to connect to the first open WiFi network.
 
 ### WPA
 
 If you want to connect to an encrypted network add the following line to the `[network]` section in `grisp/grisp2/common/deploy/files/grisp.ini.mustache`:
 
-```
+```conf
 wpa = wpa_supplicant.conf
 ```
 
 Then add the file `grisp/default/common/deploy/files/wpa_supplicant.conf` with the following contents:
 
-```
+```conf
 network={
     ssid="mynetwork"
     key_mgmt=WPA-PSK
@@ -197,23 +225,23 @@ network={
 }
 ```
 
-`ssid` should contain the exact case-sensitive name of the network you want to join and `psk` is the password. This configuration example assumes a wireless network with WPA Personal security.
+Replace `"mynetwork"` with the exact case-sensitive name of your network, and `"secret"` with your network password. This configuration example assumes a wireless network with WPA Personal security.
 
-If the network is **not** secured, you can connect to it by adapting the contents of `grisp/grisp_base/files/wpa_supplicant.conf`. Simply remove the `psk` key and set the value of `key_mgmt` to `NONE` as seen below.
+If the network is **not** secured, you can connect to it by adapting the contents of `grisp/grisp_base/files/wpa_supplicant.conf`. Simply remove the psk key and set the value of `key_mgmt` to `NONE` as seen below:
 
-```
+```conf
 network={
   ssid="mynetwork"
   key_mgmt=NONE
 }
 ```
 
-### Static IP address
+### Static IP address by the WiFi interface
 
 To enforce the IP address to be used by the WiFi interface, the DHCP client configuration file should be provided.
 Create the file `grisp/default/common/deploy/files/dhcpcd.conf`:
 
-```
+```console
 interface wlan0
 static ip_address=X.X.X.X/24
 static routers=Y.Y.Y.Y
@@ -222,18 +250,18 @@ static domain_name_servers=Z1.Z1.Z1.Z1 Z2.Z2.Z2.Z2
 ```
 
 Replace the following:
- - `X.X.X.X` with the IP address you want for the Ethernet interface of the GRiSP 2 board.
- - `Y.Y.Y.Y` with the IP of your network gateway router.
- - `Z1.Z1.Z1.Z1` and `Z2.Z2.Z2.Z2` with the IP of the DSN server you want the board to use, note that you can specify only one if needed.
 
-Note that when using both WiFi and Ethernet the `dhcpcd.conf` can contains the configuration for both interfaces.
+- `X.X.X.X`: This should be replaced with the desired IP address for the Ethernet interface of your GRiSP 2 board.
+- `Y.Y.Y.Y`: Use the IP address of your network gateway router. On macOS, you can find it by running `netstat -nr | grep default` in the Terminal. On Linux, use `ip route | grep default`.
+- `Z1.Z1.Z1.Z1` and `Z2.Z2.Z2.Z2`: These should be replaced with the IP addresses of the DNS servers you want the board to use. You can specify only one if needed.
 
+_Note: when using both WiFi and Ethernet the `dhcpcd.conf` can contains the configuration for both interfaces._
 
 # Deploy
 
 Deploy your release as usual:
 
-```
+```console
 $ rebar3 grisp deploy -n my_project -v 0.1.0
 ```
 
@@ -245,24 +273,24 @@ There are two main ways to connect to the GRiSP node. The first is remote shell,
 
 Both methods require a lookup of the GRiSP board hostname. The easiest way to achieve this is to add the GRiSP board to a new line in your `/etc/hosts` file:
 
-```
+```console
 X.X.X.X my_grisp_board
 ```
 
-where `X.X.X.X` is the IP number your GRiSP board has on the wireless network. To be able to connect to it, you need to be able to reach this IP address.
+where `X.X.X.X` is the IP number your GRiSP board has on the wireless network, checks [how to find out the IP address of the GRiSP board when using DHCP](#finding-out-the-ip-address-of-the-grisp-board-when-using-dhcp). To be able to connect to it, you need to be able to reach this IP address.
 
 ## Remote Shell
 
 To connect a remote shell, run the following command:
 
-```
+```console
 $ erl -sname my_remote_shell -remsh my_project@my_grisp_board -setcookie MyCookie
 ```
 
-* `my_remote_shell` is just a name for the local node which is spawned in the background
-* `my_project` should be the same as the release name you used (and which is used as `sname` in `grisp.ini`)
-* `my_grisp_board` is the hostname for the GRiSP board IP address
-* `MyCookie` is the cookie you used in `grisp.ini`
+- `my_remote_shell` is just a name for the local node which is spawned in the background
+- `my_project` should be the same as the release name you used (and which is used as `sname` in `grisp.ini`)
+- `my_grisp_board` is the hostname for the GRiSP board IP address
+- `MyCookie` is the cookie you used in `grisp.ini`
 
 ## Connect External Node
 
@@ -278,7 +306,7 @@ Because we don't want to start the GRiSP runtime locally, we have to tell Rebar 
 
 To connect, start a shell and give it a node name and use the same cookie as above.
 
-```
+```console
 $ rebar3 as test shell --sname my_dev_node --setcookie MyCookie
 ```
 
@@ -291,7 +319,7 @@ pong
 [my_project@my_grisp_board]
 ```
 
-***TIP:*** Use `r3:do(compile)` in the Rebar shell to recompile and load your module locally, then use `nl/1` to load it remotely. Example:
+**TIP:** Use `r3:do(compile)` in the Rebar shell to recompile and load your module locally, then use `nl/1` to load it remotely. Example:
 
 ```erlang
 (my_dev_node@Host)3> r3:do(compile).
@@ -305,11 +333,11 @@ abcast
 
 If you see `pong` when connecting and `abcast` when loading the module on the connected nodes, you should have successfully hot code loaded that module over Wi-Fi on the GRiSP board.
 
-### Pure Erlang
+### Pure Erlang: use just Erlang to connect
 
 If you want to use just Erlang to connect, use the following command:
 
-```
+```console
 $ erl -sname my_dev_node -setcookie MyCookie
 ```
 
@@ -321,3 +349,13 @@ pong
 (my_dev_node@Host)2> nodes().
 [my_project@my_grisp_board]
 ```
+
+# Navigation
+
+📚 You can find an index of all our tutorials, guides, and documentation on the [[front page of the wiki|Home]].
+
+🚀 If you have any questions or encounter issues, you can either open an issue [here](https://github.com/grisp/grisp/issues) on GitHub or join the Erlang Slack workspace and start a conversation in the [GRISP channel](https://app.slack.com/huddle/T055DJ9UH/C8DSPE9AP). There, you'll find a community of users and developers ready to assist you with any queries or problems you may have.
+
+| ⬅️ Previous | 🏠 Home | Next ➡️        |
+| ----------- | ------- | ------------- |
+| [[Connecting over Serial]] | [[Home\|Home]] | -|
