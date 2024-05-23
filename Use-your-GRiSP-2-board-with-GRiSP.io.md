@@ -27,8 +27,8 @@ In this tutorial, we will use the name `robot` for the project. The SD card path
    App name (robot)> # Enter the name of your application
    Erlang version (25)> # Specify the Erlang version to use, default is version 25
    SD Card Path (/path/to/SD-card)> # Define the path to the SD card where the application will be deployed
-   Use Wi-Fi ?(y/N)> y # Here if you want to use ethernet press "n"
    Use Network ?(y/N)> y
+   Use Wi-Fi ?(y/N)> y # Here if you want to use ethernet press "n"
    Wi-Fi SSID (My Wifi)> my_wifi
    Wi-Fi Password (...)> my_psk
    Enable GRiSP.io integration ?(y/N)> y
