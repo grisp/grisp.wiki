@@ -19,8 +19,8 @@ Please make sure your docker deamon is running.
    ```
 We also have a couple of pre-compiled toolchains if you do not want to use docker.
 
-* [Linux](https://grisp.s3.amazonaws.com/platforms/grisp2/toolchain/grisp2-rtems-toolchain-Linux-5.11.0-1027-azure-e2c29d3374d9046af01af570f6a85a6aa99546bb.tar.gz)
-* [macOS](https://grisp.s3.amazonaws.com/platforms/grisp2/toolchain/grisp2-rtems-toolchain-macOS-10.15.7-e2c29d3374d9046af01af570f6a85a6aa99546bb.tar.gz)
+* [Linux](https://grisp.s3.amazonaws.com/platforms/grisp2/toolchain/grisp2-rtems-toolchain_Linux_5.15.0-1041-azure_3771738875665c6c56fd6b79d2dd3f9b364d0748.tar.gz)
+* [macOS](https://grisp.s3.amazonaws.com/platforms/grisp2/toolchain/grisp2-rtems-toolchain_macOS_11.6.3_3122986b9cd7073f42f1387f3981c812a2909b68.tar.gz)
 
 These can be extracted to any directory and configured as described in the [Use](#use) section.
 
