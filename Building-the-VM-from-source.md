@@ -2,6 +2,8 @@
 
 ## Pre-Built Toolchains
 
+All prebuilt toolchains we provide are compiled for x86 processors. We will add Arm64 prebuilts in future.
+
 The easiest way to use our toolchain is through docker. 
 Setting the following entry in the `rebar.config` will delegate to a container the build commands.
 Please make sure your docker deamon is running.
