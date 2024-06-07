@@ -51,7 +51,7 @@ You can also use the non-interactive mode of the command `rebar3 grisp configure
 rebar3 grisp configure -i false -n true -w true --dest="/tmp/GRISP" --ssid="mywifi" --psk="s3cr3tpassw0rd"
 ```
 
-If you need to set up a static IP address jump to [this section](https://github.com/grisp/grisp/wiki/Connecting-over-WiFI-and-Ethernet/#static-ip-address-1).
+If you need to set up a static IP address jump to [this section](https://github.com/grisp/grisp/wiki/Connecting-over-WiFI-and-Ethernet/#static-ip-address-by-the-wifi-interface).
 
 # Adding connectivity to existing GRISP projects
 
