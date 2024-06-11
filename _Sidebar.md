@@ -10,7 +10,7 @@
 * [[Deploying a GRiSP Application]]
 * [[Connecting over Serial]]
 * [[Connecting over WiFI and Ethernet]]
-* Peripherals: [[PmodNAV Tutorial]]  
+* [[Pmods (Peripherical modules)]]
 
 ### Advanced Tutorials
 * [[Updating Boot Loader]]
