@@ -118,4 +118,4 @@ The altimeter data is accessed by using the component `alt` as the first argumen
 
 | ⬅️ Previous | 🏠 Home | Next ➡️        |
 | ----------- | -------- | -------------- |
-| [[Setting Up a Development Environment]] | [[Home\|Home]] | [[Creating Your First GRiSP Application]]|
+| - | [[Home\|Home]] | - |
