@@ -17,7 +17,7 @@ For questions or issues, open an issue on [GitHub](https://github.com/grisp/gris
 * ⚙️ [[Deploying a GRiSP Application]]
 * ⚙️ [[Connecting over Serial]]
 * ⚙️ [[Connecting over WiFI and Ethernet]]
-* ⚙️ Peripherals: [[PmodNAV Tutorial]]  
+* ⚙️ [[Pmods (Peripherical modules)]]  
 
 ### Advanced Tutorials
 * ⚙️ [[Updating Boot Loader]]
