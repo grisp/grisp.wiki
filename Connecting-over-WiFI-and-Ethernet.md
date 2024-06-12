@@ -358,4 +358,4 @@ pong
 
 | ⬅️ Previous | 🏠 Home | Next ➡️        |
 | ----------- | ------- | ------------- |
-| [[Connecting over Serial]] | [[Home\|Home]] | -|
+| [[Connecting over Serial]] | [[Home\|Home]] | [[Pmods (Peripherical modules)]]|
