@@ -21,7 +21,7 @@
 
 ## Helpers
 * [[GRiSP Cheatsheet]]
-* [[GRiSP 2 Board parts]]
+* 🧩 [[GRiSP 2 Board parts]]
 
 ## GRISP.io
 * [[Use your GRiSP 2 board with GRiSP.io]]
