@@ -26,6 +26,10 @@ For questions or issues, open an issue on [GitHub](https://github.com/grisp/gris
 * ⚙️ [[Debugging with OpenOCD]]
 * ⚙️ [[GRiSP2 Circuit Diagrams]]
 
+## Helpers
+* [[Cheatsheet]] 
+* [[GRISP 2 Board parts]]
+
 ## GRISP.io
 * 🌐 [[Use your GRiSP 2 board with GRiSP.io]]
 
