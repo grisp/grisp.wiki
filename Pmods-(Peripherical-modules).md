@@ -118,4 +118,4 @@ The altimeter data is accessed by using the component `alt` as the first argumen
 
 | ⬅️ Previous | 🏠 Home | Next ➡️        |
 | ----------- | -------- | -------------- |
-| - | [[Home\|Home]] | - |
+| [[Connecting over WiFI and Ethernet]] | [[Home\|Home]] | - |
