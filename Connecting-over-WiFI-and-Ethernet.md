@@ -45,7 +45,7 @@ Enable Distributed Erlang ?(y/N)>
 
 After this, you're ready to deploy your application. Follow the instructions in the tutorial: [[Deploying a GRiSP Application]].
 
-You can also use the non-interactive mode of the command `rebar3 grisp configure`. For example using the same wifi settings:
+You can also use the non-interactive mode of the `rebar3 grisp configure` command. If you don't specify arguments, the default settings will be used. Check the available arguments [here](https://github.com/grisp/rebar3_grisp?tab=readme-ov-file#create-new-application). For example, to use the same Wi-Fi settings:
 
 ```console
 rebar3 grisp configure -i false -n true -w true --dest="/tmp/GRISP" --ssid="mywifi" --psk="s3cr3tpassw0rd"
