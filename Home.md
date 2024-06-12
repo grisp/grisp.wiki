@@ -1,5 +1,9 @@
 👋 *Welcome to the GRiSP wiki!*
-<img alt="GRiSP Erlang Runtime" src="https://github.com/grisp/grisp/blob/master/doc/images/GRiSP_Logotype_positiv.svg" width="20%" align="right">
+
+<picture width="20%" align="right">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/grisp/grisp/master/doc/images/GRiSP_Logotype_negativ.svg">
+  <img alt="grisp logo" src="https://raw.githubusercontent.com/grisp/grisp/master/doc/images/GRiSP_Logotype_positiv.svg" width="20%" align="right">
+</picture>
 
 GRiSP Ecosystem:
 * ⚙️ <a href="https://www.grisp.org/" target="_blank">GRiSP 2 Board </a>: A board for building embedded systems with Erlang and Elixir. 
