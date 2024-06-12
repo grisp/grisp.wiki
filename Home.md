@@ -28,7 +28,7 @@ For questions or issues, open an issue on [GitHub](https://github.com/grisp/gris
 
 ## Helpers
 * 📜 [[GRiSP Cheatsheet]] 
-* 🧩 [[GRiSP 2 Board parts]]
+* 🧩 [[GRiSP 2 board parts]]
 
 ## GRISP.io
 * 🌐 [[Use your GRiSP 2 board with GRiSP.io]]
