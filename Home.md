@@ -27,7 +27,7 @@ For questions or issues, open an issue on [GitHub](https://github.com/grisp/gris
 * ⚙️ [[GRiSP2 Circuit Diagrams]]
 
 ## Helpers
-* 📜 [[Cheatsheet]] 
+* 📜 [[Grisp Cheatsheet]] 
 * 🧩 [[GRISP 2 Board parts]]
 
 ## GRISP.io
