@@ -269,7 +269,7 @@ This should copy the new files to the SD-card, and include EPMD as a dependency 
 
 # Connect
 
-There are two main ways to connect to the GRiSP node. The first is remote shell, where you get access to the shell running on the board itself. The second is to connect an external node, which is useful to reload code remotely on the GRiSP
+There are two main ways to connect to the GRiSP node. The first is remote shell, where you get access to the shell running on the board itself. The second is to connect an external node, which is useful to reload code remotely on the GRiSP.
 
 Both methods require a lookup of the GRiSP board hostname. The easiest way to achieve this is to add the GRiSP board to a new line in your `/etc/hosts` file:
 
