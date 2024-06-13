@@ -24,7 +24,7 @@ To connect to the GRiSP board via a serial connection, use the following command
 |:------------------|:------------------|
 | `picocom /dev/example --baud 115200 --echo` | `rlwrap --always-readline picocom ...` |
 
-Substitute `/dev/example` with your tty USB serial interface (e.g., `/dev/ttyUSB1`). 
+Substitute `/dev/example` with your tty USB serial interface (e.g., `/dev/tty.usbserial-010010`). 
 
 | ⚠️ _**Caution!**_ |
 |:------------------|
