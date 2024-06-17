@@ -7,7 +7,7 @@
 #### Left Side:
 - **Serial Communication:** USB Micro Type B port for serial communication.
 - **Ethernet Port:** 100 Mbit/s Ethernet port for network connectivity.
-- **SD Card Reader:** Slot for SD card insertion.
+- **SD Card Reader**.
 
 #### Top Side:
 - **GPIO PMOD Type 1A:** 12-pin connector for General Purpose Input/Output (GPIO) peripherals.
