@@ -24,8 +24,6 @@ GRiSP 2 parts:
 
 
 To know more about this connections, ports, bus, etc, you can visit the [grisp documentation](https://hexdocs.pm/grisp/).
-
-<img src="https://github.com/grisp/grisp/assets/47258107/e4cbf7a3-b314-47c7-9e9e-c49cf70e80fa" width=50% align="center" >
-
-
-
+<p align="center">
+<img src="https://github.com/grisp/grisp/assets/47258107/d77db15f-7aee-4c3e-b482-f045c6c39c30" width=50% align="center" >
+</p>
