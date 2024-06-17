@@ -27,7 +27,7 @@ At the left size:
 - I2C Bus (8-pin)
 - 1-Wire Bus (3-pin)
 - USB Bus (5-pin)
-- Mode DIP switches
+- Mode - Jumpers (5 switches)
 - JTAG connector
 
 For detailed information about these connections, ports, and buses, please refer to the [GRiSP documentation](https://hexdocs.pm/grisp/).
