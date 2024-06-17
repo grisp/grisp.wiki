@@ -1,5 +1,5 @@
 📖 **Table of content**
-- [Tutorial visual hardward help](#tutorial-visual-hardward-help)
+- [Visual tutorial hardward help](#visual-tutorial-hardward-help)
 - [Componentes](#components)
 
 ## Visual tutorial hardward help
