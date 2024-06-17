@@ -34,6 +34,6 @@
 - **Reset Button:** Button to reset the device.
 - **Mode Switches (Jumpers):** Configurable jumpers for setting different operational modes.
 - **GPIO Pins**
-- Charger
+- **Charger**
 
 For detailed information about these connections, ports, and buses, please refer to the [GRiSP documentation](https://hexdocs.pm/grisp/).
