@@ -1,4 +1,6 @@
-🛠️ Prerequisites: This tutorial assumes you have a **GRiSP 2 Board**, a **Micro-B USB cable** (for power), an **SD-Card**, an **internet connection** (via Ethernet cable or WiFi), and a **[grisp.io verified account](https://app.grisp.io/login)** to obtain the Token._
+🖥️ _Software prerequisites: This guide assumes a Unix-like environment like Linux or macOS. WSL on Windows might work too if it has USB access. Prior [setup of the development environment](https://github.com/grisp/grisp/wiki/Setting-Up-a-Development-Environment) and a **[grisp.io verified account](https://app.grisp.io/login)**, to obtain the Token, are required._
+
+🛠️ _Equipment Prerequisites: This tutorial assumes you have a **GRiSP 2 Board**, a **Micro-B USB cable** (for power), a **SD-Card**, and an **internet connection** (via Ethernet cable or WiFi)._ 
 
 **📖 Table of content**
 
