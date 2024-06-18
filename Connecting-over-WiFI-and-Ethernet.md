@@ -1,3 +1,7 @@
+🖥️ _Software prerequisites: This guide assumes a Unix-like environment like Linux or macOS. WSL on Windows might work too if it has USB access. Prior [setup of the development environment](https://github.com/grisp/grisp/wiki/Setting-Up-a-Development-Environment) is required._
+
+🛠️ _Equipment Prerequisites: This tutorial assumes you have a **GRiSP 2 Board**, a **Micro-B USB cable** (for power), a **SD-Card**, and an **internet connection** (via Ethernet cable or WiFi)._ 
+
 **📖 Table of content**
 
 - [Setting up Wi-Fi when creating a new GRiSP project](#setting-up-wi-fi-when-creating-a-new-grisp-project)
