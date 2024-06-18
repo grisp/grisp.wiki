@@ -1,4 +1,4 @@
-⚠️ _Prerequisites: This tutorial assumes you have a **GRiSP 2 Board**, a **Micro-B USB cable** (for power), an **internet connection** (via Ethernet cable or WiFi), and a **[grisp.io verified account](https://app.grisp.io/login)** to obtain the Token._
+🛠️ Prerequisites: This tutorial assumes you have a **GRiSP 2 Board**, a **Micro-B USB cable** (for power), an **SD-Card**, an **internet connection** (via Ethernet cable or WiFi), and a **[grisp.io verified account](https://app.grisp.io/login)** to obtain the Token._
 
 **📖 Table of content**
 
