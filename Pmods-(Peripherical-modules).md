@@ -1,4 +1,4 @@
-🛠️ _This tutorial assumes that you have a GRiSP 2 Board, a Micro-B USB cable for power and data transmission, and the PmodNav._
+🛠️ _Equipment requirements: This tutorial assumes that you have a GRiSP 2 Board, a Micro-B USB cable for power and data transmission, and the PmodNav._
 
 **📖 Table of content**
 
