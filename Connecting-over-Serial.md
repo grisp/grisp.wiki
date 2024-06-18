@@ -1,3 +1,7 @@
+🖥️ _Software prerequisites: This guide assumes a Unix-like environment like Linux or macOS. WSL on Windows might work too if it has USB access. Prior [setup of the development environment](https://github.com/grisp/grisp/wiki/Setting-Up-a-Development-Environment) is required._
+
+🛠️ _Equipment Prerequisites: This tutorial assumes you have a **GRiSP 2 Board** and a **Micro-B USB cable** (for power)._ 
+
 **📖 Table of content**
 
 - [Finding the USB TTY Device](#finding-the-usb-tty-device)
