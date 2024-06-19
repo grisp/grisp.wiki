@@ -1,12 +1,3 @@
-📖 **Table of content**
-- [Visual tutorial hardward help](#visual-tutorial-hardward-help)
-- [Componentes](#components)
-
-## Visual tutorial hardward help
-<p align="center">
-<img src="https://github.com/grisp/grisp/assets/47258107/d77db15f-7aee-4c3e-b482-f045c6c39c30" width=50% align="center" >
-</p>
-
 ## Components
 
 <img src="https://github.com/grisp/grisp/assets/47258107/f6045244-0407-446d-a7ef-e1cea9729f09" width=50% align="right" >
