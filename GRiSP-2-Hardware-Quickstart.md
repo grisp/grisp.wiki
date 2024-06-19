@@ -32,13 +32,23 @@ Make sure you don't have an SD card inserted to boot the pre-installed demo appl
    1. The second LED flashes red for 5 seconds
    2. The second LED flashes random rainbow colors forever
 
+<p align="center">
+  <img src="https://github.com/grisp/grisp/assets/47258107/0157a2a3-024b-492d-a1c5-9906a7031067" alt="GRISP2 Power On GIF" width="35%">
+</p>
+
 ## Connect over Serial
 
 To connect to the Erlang node running on your board via the Micro-B USB serial interface, we recommend you use `picocom`. See [this guide](https://github.com/grisp/grisp/wiki/Connecting-over-Serial#finding-the-usb-tty-device) for how to install and find out which USB device to use.
 
 In this guide we are using `<</dev/example>>` as a placeholder device. Keystrokes are represented in brackets (e.g. `<enter>`).
 
-After connecting to the GRiSP board serial console, **press the RESET button** to view the full boot log. Initially, you'll observe the boot loader output until the Erlang VM starts, indicated by the first line beginning with `[ERL] ...`. Once the boot process completes, you'll encounter an Erlang shell prompt with the node name `shell@grispXXXXXX` (where `XXXXXX` represents the serial number of your GRiSP board, padded with zeros if fewer than six digits).
+After connecting to the GRiSP board serial console, **press the RESET button** to view the full boot log. 
+
+<p align="center">
+  <img src="https://github.com/grisp/grisp/assets/47258107/f0d2ae00-5b93-42ae-8b1a-6ca868396c5f" alt="GRISP2 RESET GIF" width="35%">
+</p>
+
+Initially, you'll observe the boot loader output until the Erlang VM starts, indicated by the first line beginning with `[ERL] ...`. Once the boot process completes, you'll encounter an Erlang shell prompt with the node name `shell@grispXXXXXX` (where `XXXXXX` represents the serial number of your GRiSP board, padded with zeros if fewer than six digits).
 
 ```console
 $ picocom <</dev/example>> --baud 115200 --echo
@@ -144,6 +154,9 @@ Once you have a working Erlang prompt, you can try some commands to interact wit
    ```
 
 2. Reading jumper value. The jumpers are located in the `Mode` slot of the board.
+  <p align="center">
+    <img src="https://github.com/grisp/grisp/assets/47258107/ccfcfd42-5b83-44ce-9909-83f53c006ed3" alt="GRISP2 JUMPERS GIF" width="35%">
+  </p>
 
    ```erl
    (shell@grisp-001001)1> JMP1 = grisp_gpio:open(jumper_1, #{mode => input}). 
