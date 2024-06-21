@@ -46,9 +46,7 @@ If you prefer a hands-on approach or require a custom setup, you can follow thes
         # Your password
         Wi-Fi Password> my_psk
 
-
         Enable GRiSP.io integration ? (y/N)> y
-
 
         Do you need to link your GRiSP-2 board ? (y/N)> y
 
