@@ -25,18 +25,41 @@ If you prefer a hands-on approach or require a custom setup, you can follow thes
   ```console
       $ cd ~/GRiSP
       $ rebar3 grisp configure
-        App name (robot)>  # Enter the name of your application, default is robot
-        Erlang version (25)> # Specify the Erlang version to use, default is version 25
-        SD Card Path (/path/to/SD-card)> <</tmp/sd_card>> # Define the path to the SD card where the application will be depployed
-        Use Network ?(y/N)> y
-        Use Wi-Fi ?(y/N)> y # Here if you want to use ethernet press "N"
-        Wi-Fi SSID (My Wifi)> my_wifi # Your WiFi name
-        Wi-Fi Password (...)> my_psk # Your Password 
-        Enable GRiSP.io integration ?(y/N)> y
-        Do you need to link your GRiSP-2 board ?(y/N)> y
-        Please enter your personal device linking token (...)> <<your_token_here>> # Write the token without any <, > or "
-        Enable Distributed Erlang ?(y/N)> y # If you want to use the remote shell, press "Y".
-        Erlang Cookie (grisp)> MyCookie # Cookie is necessary for remote shell.
+
+        # Enter the name of your application
+        App name (default: robot)>
+
+        # Specify the Erlang version to use
+        Erlang version (default: 25)>
+
+        # Define the path to the SD card where the application will be deployed
+        SD Card Path (default: /path/to/SD-card)>
+        
+        Use Network ? (y/N)> y
+
+        # If you want to use ethernet press 'n'
+        Use Wi-Fi ? (y/N)> y
+
+        # Your Wi-Fi name
+        Wi-Fi SSID> my_wifi
+
+        # Your password
+        Wi-Fi Password> my_psk
+
+
+        Enable GRiSP.io integration ? (y/N)> y
+
+
+        Do you need to link your GRiSP-2 board ? (y/N)> y
+
+        # Write the token without any <, > or "
+        Please enter your personal device linking token> <<your_token_here>>
+
+        # If you want to use the remote shell press 'y'
+        Enable Distributed Erlang ?(y/N)> y
+
+        # Cookie is necessary for remote shell.
+        Erlang Cookie (default: grisp)> MyCookie
       $ cd robot
   ```
 
