@@ -6,7 +6,7 @@ To develop GRiSP applications, ensure you have the following:
 
    2. 📦 **Rebar3 Installation**: Install Rebar3, either by downloading it from the [Rebar3 page](https://www.rebar3.org) or using a version manager such as asdf.
 
-   3. 📦 **[GRiSP Rebar3 plugin](https://github.com/grisp/rebar3_grisp) Installation**: Install it globally; it is essential for deployment, building, and creating new projects from templates.
+   3. 📦 **[GRiSP Rebar3 plugin](https://github.com/grisp/rebar3_grisp?tab=readme-ov-file#installation) Installation**: Install it globally; it is essential for deployment, building, and creating new projects from templates.
 
 If you encounter any issues, we recommend checking out the detailed guides on the following pages: 
 
