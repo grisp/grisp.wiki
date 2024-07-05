@@ -97,33 +97,23 @@ To prepare your project for deployment, we need to include certain overlay files
 
 These files will be copied to the SD card during project deployment. Additionally, any file in the `files` folder ending in `.mustache` will serve as a template for the file with the same name but without the `.mustache` ending. For example, the custom `grisp.ini.mustache` and the `grisp.ini` follows this pattern.
 
-In this section we are going to change the `erl_inetrc` file to override Erlang's Inet settings.
+All the files and directories int `etc` (e.g. grisp/default/common/deploy/files/etc/hosts) will be copied in `/etc` during boot time. This is where all the system configuration files should be added, `hosts` for static hostname resolution, `resolv.conf` for DNS definition and dhcpcd.conf for DHCP client configuration. If not specified, the `grisp` dependency is providing default value for these files to generate `resolv.conf` with the DNS given by the DHCP server.
+
+In this section we are going to override /etc/hosts so the grisp board can resolve your development host IP address.
 
 First create the directory structure in the root of your project:
 
 ```
-$ mkdir -p grisp/default/common/deploy/files
+$ mkdir -p grisp/default/common/deploy/files/etc
 ```
 
-Create a new file at `grisp/default/common/deploy/files/erl_inetrc` with the contents:
+Create a new file at `grisp/default/common/deploy/files/etc/hosts` with the contents:
 
-```erlang
-%--- Erlang Inet Configuration -------------------------------------------------
-
-% Add hosts
-{host, {X,X,X,X}, ["Host"]}.
-
-% Do not monitor the hosts file
-{hosts_file, ""}.
-
-% Disable caching
-{cache_size, 0}.
-
-% Specify lookup method
-{lookup, [file, dns]}.
+```
+X.X.X.X Host
 ```
 
-Replace `{X,X,X,X}` with the IP address of your development host that you want to connect from (e.g. `{192,168,1,103}`) and `"Host"` with the hostname of that machine (e.g. `"MyLaptop"`).
+Replace `X.X.X.X` with the IP address of your development host that you want to connect from (e.g. `192.168.1.103`) and `Host` with the hostname of that machine (e.g. `MyLaptop`).
 
 You can find your hostname and IP address like this:
 
