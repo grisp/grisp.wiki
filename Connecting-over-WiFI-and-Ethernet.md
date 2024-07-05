@@ -191,7 +191,7 @@ With the previous configuration of [EPMD](#erlang-port-mapping-daemon-epmd), [Er
 
 ### Static IP address by the Ethernet interface
 
-To enforce the IP address to be used by the Ethernet interface, you'll need to provide the DHCP client configuration file. Create the file `grisp/default/common/deploy/files/dhcpcd.conf`:
+To enforce the IP address to be used by the Ethernet interface, you'll need to provide the DHCP client configuration file. Create the file `grisp/default/common/deploy/files/etc/dhcpcd.conf`:
 
 ```conf
 interface ffec0
@@ -243,7 +243,7 @@ network={
 ### Static IP address by the WiFi interface
 
 To enforce the IP address to be used by the WiFi interface, the DHCP client configuration file should be provided.
-Create the file `grisp/default/common/deploy/files/dhcpcd.conf`:
+Create the file `grisp/default/common/deploy/files/etc/dhcpcd.conf`:
 
 ```console
 interface wlan0
