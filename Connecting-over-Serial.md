@@ -34,6 +34,23 @@ To check where your GRiSP board is connected, you can use the `dmesg` command in
 
 _Note: When you plug your GRiSP board into the computer, it shows up as `ftdi_sio ttyUSB1`.  Inside, `FTDI` chips act like translators, converting signals between `USB` (your computer's format) and `serial` (the board's format), making communication seamless._
 
+### Configuring udev
+
+You can add rules to have udev create the link `/dev/ttyGRISP` automatically:
+
+```
+sudo cat << EOF | sudo tee /etc/udev/rules.d/grisp.rules
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6010", ENV{ID_USB_INTERFACE_NUM}=="00", MODE="777", SYMLINK+="ttyGRISP_DBG"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6010", ENV{ID_USB_INTERFACE_NUM}=="01", MODE="777", SYMLINK+="ttyGRISP"
+EOF
+```
+
+Then to restart udev and apply the new rules:
+
+```
+sudo udevadm control --reload-rules && sudo service udev restart && sudo udevadm trigger
+```
+
 ### WSL2
 
 To connect a USB device to a Linux distribution running on WSL 2, follow this tutorial: [Connect USB devices](https://learn.microsoft.com/en-us/windows/wsl/connect-usb). Once connected, you can proceed as you would on a regular Linux system.
