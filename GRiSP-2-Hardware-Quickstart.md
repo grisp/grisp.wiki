@@ -2,7 +2,7 @@
 
 🛠️ _Equipment prerequisites: This tutorial assumes that you have a **GRISP 2 Board** and a **Micro-B USB cable**, used for power and data transmission. An Ethernet cable may also be needed to connect to the board remotely._
 
-![Close-up of GRiSP 2 board](https://www.grisp.org//images/GRiSP2.jpg)
+![Close-up of GRiSP 2 board](https://www.grisp.org/images/GRiSP2.jpg)
 
 **📖 Table of content**
 
